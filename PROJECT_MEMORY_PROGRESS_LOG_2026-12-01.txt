@@ -1,0 +1,163 @@
+# Project Memory & Progress Log — BT0205 (ETE Capstone Project-I)
+
+**Last Updated:** 2026-12-01 11:13 IST  
+**Project Title:** Time-Aware Sensor Transformer for Cross-Year Domain-Invariant Depression Risk Prediction from Passive Mobile Sensing  
+**Authors:** Aditya Bhardwaj & Aditya Khati (B.Tech CSE, Semester VII, SCSE, Galgotias University)  
+**Project ID:** `BT0205` | **Guide:** Mr. Vaibhav Sharma  
+
+## Current Research Direction (2026-12-07)
+
+The active dataset approach has changed from GLOBEM sample to the complete local CES release in `data/CES_DATASET/`. The project field remains passive smartphone sensing for depression-related mental-health prediction. Do not use the earlier GLOBEM sample results as CES results or claim CES superiority from the current exploratory run.
+
+- Current runner: `python -m src.ces_experiment`
+- Current single-run outputs: `results/ces/ces_single_run.json` and `results/ces/ces_single_run.csv`
+- Existing run: 35,291 labeled windows from 218 participants, 29 full-day sensing features, 28-day strictly prior history, one 80/20 participant-disjoint split, seed 42.
+- CES TAST: AUROC `0.5625`, balanced accuracy `0.5641`; Logistic Regression: AUROC `0.5800`, balanced accuracy `0.5508`.
+- The full CES dataset files were not modified. The windows are derived samples from their original sensing/EMA rows, not new raw observations.
+- Remaining work: reproduce a published CES protocol with matching features, temporal aggregation, label, and split before tuning or claiming an improvement.
+- The app, GLOBEM pipeline, GLOBEM result files, checkpoints, and ETE drafts below are retained as legacy artifacts pending CES replacements. They still describe the earlier GLOBEM approach.
+
+## Conversation Handoff (2026-12-07)
+
+### Guide's actual dataset requirement
+
+The guide's voice note clarified the task: use a sufficiently large, non-sample dataset in the same field, with an existing published paper that has implemented a model, so our implementation can be compared against prior work. The field must remain passive smartphone sensing for depression-related mental-health prediction. The user corrected the assistant when it drafted a reply instead of treating this as task context.
+
+### Dataset decision
+
+- CES (College Experience Study) is the current candidate and local full release is present under `data/CES_DATASET/`.
+- It includes sensing aggregates, EMA/PHQ-4 surveys, demographics, dictionaries, and raw sensing logs. The README contains the CES dataset paper citation.
+- Depresjon is not a suitable main dataset for this project because it is a small actigraphy dataset and does not match passive smartphone sensing closely enough.
+- GLOBEM's local `INS-W-sample_*` was the previous sample-based approach; the full credentialed GLOBEM release was not available locally.
+
+### CES experiment completed
+
+`src/ces_experiment.py` now loads daily full-day CES sensing aggregates, aligns them with complete PHQ-4 survey rows, forms 28-day strictly prior histories, and evaluates the existing TAST model and Logistic Regression with one 80/20 participant-disjoint split (seed 42). The CES source files were not edited and no synthetic entries were added. Windowing creates derived examples from real participant data; the reported 35,291 count is labeled windows, not people or new raw records.
+
+Saved run: `results/ces/ces_single_run.json` and `results/ces/ces_single_run.csv`.
+
+| Measure | TAST | Aggregated Logistic Regression |
+|---|---:|---:|
+| AUROC | 0.5625 | 0.5800 |
+| Balanced accuracy | 0.5641 | 0.5508 |
+
+Run details: 218 participants; 35,291 labeled windows; 29 features; PHQ-4 total score >= 3; 28-day history excluding the survey day; test split 44 participants / 6,723 windows. This is one exploratory run, and it did not establish an improvement over published results.
+
+### Important comparison caveat and next work
+
+Published CES papers use different feature sets, temporal aggregation, label definitions, and evaluation protocols. Reported published performance (including the cited 2026 cross-modal CES results) cannot be claimed as a direct head-to-head comparison with this single run. Next, audit the published CES paper's exact protocol, reproduce its label/weekly feature construction and participant split, then run the TAST and baselines under the same setup. Only after that should architecture tuning and multi-seed reporting be used to assess whether our result improves on prior work.
+
+### Repository cleanup state
+
+`README.md` now presents CES as the active direction and marks GLOBEM code, dashboard, cached tensors, checkpoints, figures, and ETE drafts as legacy. These files and the raw GLOBEM/CES datasets were preserved; no old data or results were deleted. `src/app.py`, `src/run_experiments.py`, `src/finalize_results.py`, and `src/data_pipeline.py` are still GLOBEM-specific and must not be presented as CES tooling/results until adapted.
+
+---
+
+## 1. ETE Schedule & Mandatory Deadlines (from Official Email)
+
+- **ETE Examination Date for `BT0205`:** **Monday, 7 December 2026** (`BT0001 – BT0391`).
+- **Guide Signature Deadline:** **At least 2 days before ETE → Saturday, 5 December 2026** (target **Friday, 4 Dec** in person).
+- **Examiner Signature & Upload:** Need **Guide's signature + any ONE Examiner's signature** from assigned panel before uploading scanned documents to the Google Form (`https://forms.gle/jaekckWkdsKyrK1n9`) and emailing scanned copies to both examiners and guide.
+- **Spiral-Bound Post-Exam Submission:** To **Mr. Vinod Kumar** (`AI-201-45`, `9999319296`, `vinodkumar@galgotiasuniversity.edu.in`).
+- **Turnitin Check:** AI Plagiarism & Similarity Reports must be from **Turnitin only** (consult guide first; GU Library: `guplagcheck@gmail.com` with guide in CC).
+
+### 8 Mandatory Documents (Spiral-Bound Order)
+1. Interim Project Report (spiral-bound, per `Capstone_Project_Manual.docx`)
+2. Research Paper (printed, updated with actual implementation & experimental results)
+3. AI Plagiarism Report (Turnitin)
+4. Plagiarism Similarity Report (Turnitin)
+5. Research communication / acceptance / presentation / hackathon prize proof *(verify Scopus paper communication vs. hackathon certificate with Mr. Vaibhav Sharma)*
+6. Copy of Project Approval Form
+7. Project Progress Report – ETE (per `SCSE PROGRESS REPORT format2026-27.docx`)
+8. Other relevant enclosures (+ **Project Presentation PPT** & **Running Laptop Demo**)
+
+> **Pending User-Provided Files:** `SCSE PROGRESS REPORT format2026-27.docx` and `Capstone_Project_Manual.docx` from the email attachments have not yet been placed in `d:\Project\capstone`.
+
+---
+
+## 2. Environment & Codebase State
+
+- **Python Virtual Environment:** `d:\Project\capstone\.venv` created via `uv` with **Python 3.11.18** (`torch==2.15.0+cpu`, `scikit-learn==1.9.1`, `pandas==3.1.2`, `numpy==2.4.6`, `streamlit==1.67.0`, `plotly==7.2.0`, `matplotlib==3.11.2`, `python-docx==1.2.0`, `pyyaml==6.0.4`).
+- **Cloned Official Repository:** `external/GLOBEM/` (from `https://github.com/UW-EXP/GLOBEM`).
+- **Dataset Used:** Official multi-year GLOBEM sample release included in `external/GLOBEM/data_raw/INS-W-sample_1` through `INS-W-sample_4` (2018–2021). `src/config.py` automatically switches to `INS-W_1..4` if full PhysioNet data is placed in `external/GLOBEM/data_raw/`.
+- **Implemented Source Files:**
+  - `src/config.py`: Paths, dataset key resolution, and loader for the 54 official DL features (`dl_feat_prep.yaml` → `feature_list_more_feat_types`).
+  - `src/data_pipeline.py`: Auditable 28-day window builder producing `(X_raw, M, Delta, no_prior, tau)` tensors + strict source-only robust median/IQR scaling and imputation (`fit_transform_source_target`).
+  - `src/models.py`: PyTorch `TimeAwareSensorTransformer` supporting temporal patching (`P ∈ {1,2,4,7}`), missingness/gap channels (`values_only`, `values_mask`, `values_mask_gap`, `mask_only`), `joint` vs. `channel_indep` patch projection, `standard` vs. `Time2Vec` time encoding, `GradientReversalLayer` (source-year alignment), and `Reorder` auxiliary head.
+  - `src/train_eval.py`: Strict source-only training, participant-disjoint `StratifiedGroupKFold` validation & threshold selection, LOYO, Forward-in-Time, Proxy-Label Sensitivity, and participant-level cluster bootstrap 95% CIs (500 resamples).
+  - `src/run_experiments.py`: Full benchmark + ablation runner.
+  - `src/finalize_results.py`: Figure generation (`results/figures/*.png`), `experiment_summary.json`, and strict-prior (`t-28..t-1`) cutoff audit.
+  - `src/app.py`: Live 4-tab Streamlit ETE demonstration dashboard (loads saved LOYO checkpoints `results/checkpoints/Proposed-TAST-GRL_loyo_y1..y4.pt`).
+
+---
+
+## 3. Dataset Audit Summary (`INS-W-sample_1..4`)
+
+- **Total:** `120` 28-day windows across `40` unique participants (`30` windows, `10` participants per year: `5` iOS, `5` Android; `0` cross-year participant overlap in sample release).
+- **Features:** All `54` official GLOBEM DL features present in all 4 years (`0` missing columns).
+- **Real Missingness Rates:** Y1 (`50.1%`), Y2 (`42.2%`), Y3 (`48.4%`), Y4 (`45.0%`).
+- **Label Provenance Audit:**
+  - `2018 (Y1)`: **No `phq4` column** — uses `feel_anxious`, `feel_depressed`, `BDI2` → `dep` (`proxy_estimated`, positive rate `53.3%`, 16/30).
+  - `2019 (Y2)`: `phq4` + `BDI2` (`20 phq4_direct + 10 bdi2_direct`, positive rate `40.0%`, 12/30).
+  - `2020 (Y3)`: `phq4` + `BDI2` (`20 phq4_direct + 10 bdi2_direct`, positive rate `33.3%`, 10/30).
+  - `2021 (Y4)`: `phq4` + `BDI2` (`20 phq4_direct + 10 bdi2_direct`, positive rate `43.3%`, 13/30).
+
+---
+
+## 4. Observed Experimental Results (3 Seeds: 42, 101, 202)
+
+### A. Leave-One-Year-Out (LOYO) Macro-Averages (`results/loyo_comparison.csv`)
+| Model | Macro AUROC (± std) | Macro Balanced Acc (± std) | Macro AUPRC | Macro ECE |
+| :--- | :---: | :---: | :---: | :---: |
+| `Aggregated-LogReg` | `0.667 ± 0.064` | `0.577 ± 0.042` | `0.646` | `0.132` |
+| `ERM-Transformer` | `0.579 ± 0.085` | `0.551 ± 0.063` | `0.585` | `0.250` |
+| `Reorder-Transformer` | `0.553 ± 0.068` | `0.564 ± 0.060` | `0.546` | `0.242` |
+| `Proposed-NoGRL` | `0.626 ± 0.047` | `0.522 ± 0.022` | `0.571` | `0.230` |
+| **`Proposed-TAST-GRL`** | **`0.633 ± 0.027`** | **`0.588 ± 0.045`** | **`0.599`** | `0.233` |
+| `Proposed-CI-GRL` | `0.529 ± 0.076` | `0.491 ± 0.021` | `0.508` | `0.126` |
+
+- **Key Takeaway:** `Proposed-TAST-GRL` achieves the **highest Macro Balanced Accuracy (`0.588`)** across all models and the **lowest seed variance (`±0.027` AUROC)** among neural models, outperforming both `ERM-Transformer` (`0.579` AUROC / `0.551` BalAcc) and `Reorder-Transformer` (`0.553` AUROC / `0.564` BalAcc).
+
+### B. Controlled Ablations (`results/ablation_table.csv`)
+- **H1 (Patching):** `P=4` (`0.633` AUROC / `0.588` BalAcc) and `P=7` (`0.651` AUROC / `0.544` BalAcc) beat non-patched `P=1` (`0.591` AUROC / `0.561` BalAcc) and `P=2` (`0.578` AUROC / `0.537` BalAcc).
+- **H2 (Missingness & Gaps):** `values_mask` (`0.640` AUROC / `0.603` BalAcc) and `values_mask_gap` (`0.633` AUROC / `0.588` BalAcc) improve stability over `values_only` (`0.629 ± 0.086` AUROC / `0.574` BalAcc).
+- **Artifact Check (`mask_only`, no `X`):** Drops to `0.569` AUROC / `0.544` BalAcc → confirms model is not merely exploiting missingness artifacts.
+- **Time2Vec vs. Standard Positional:** `Standard Positional (P=4)` scored `0.654` AUROC / `0.611` BalAcc vs. `Time2Vec` `0.633` AUROC / `0.588` BalAcc (honest negative/neutral finding for Time2Vec on short 28-day windows, directly matching the pre-registered ablation protocol).
+- **H3 (Source-Year GRL Alignment):** `Proposed-TAST-GRL` (`0.588` BalAcc, `±0.027` AUROC std) vs. `Proposed-NoGRL` (`0.522` BalAcc, `±0.047` AUROC std) → `+6.6%` Balanced Accuracy gain.
+
+### C. Forward-in-Time, Sensitivity & Platform Breakdown
+- **Forward-in-Time (`results/forward_in_time.csv`):**
+  - `Y1–Y2 → Y3 (2020)`: `Proposed-TAST-GRL` `0.653` AUROC / **`0.658` BalAcc** (vs. `ERM-Transformer` `0.658` AUROC / `0.475` BalAcc).
+  - `Y1–Y3 → Y4 (2021)`: `Proposed-TAST-GRL` **`0.602` AUROC / `0.581` BalAcc** (vs. `ERM-Transformer` `0.463` AUROC / `0.457` BalAcc).
+- **Proxy-Label Sensitivity (`results/proxy_sensitivity.csv`):** Excluding Y1 reduces source windows from `90` (3 domains) to `60` (2 domains); Y2 AUROC drops `0.676 → 0.471`, Y3 rises `0.628 → 0.657`, Y4 `0.602 → 0.590`.
+- **Platform Breakdown (`results/platform_breakdown.csv`):** `iOS` (`n=60`): `0.736` AUROC / `0.622` BalAcc vs. `Android` (`n=60`): `0.520` AUROC / `0.480` BalAcc.
+- **Strict-Prior Cutoff Audit (`[t-28, t-1]`):** `0.629 ± 0.051` Macro AUROC (`0.643` pooled AUROC, 95% CI `[0.498, 0.786]`), `0.583 ± 0.027` Macro Balanced Accuracy, `0.199` Macro ECE — confirms results are not driven by same-day survey leakage.
+
+---
+
+## 5. Immediate Next Steps
+
+1. ✅ `src.finalize_results` completed (`results/figures/*.png` and `results/experiment_summary.json` saved).
+2. ✅ Verified `src/app.py` Streamlit health (`200 ok`).
+3. ✅ Created ETE documentation in `docs/`: `RESEARCH_PAPER_ETE.md`, `VIVA_AND_PPT_GUIDE.md`, and `INTERIM_REPORT_DRAFT.md`.
+4. **Pending User Offline Actions:** Obtain achievement proof confirmation from guide, download `SCSE PROGRESS REPORT format2026-27.docx` and `Capstone_Project_Manual.docx` from email, run Turnitin, and collect guide + examiner signatures by **4–5 Dec 2026**.
+
+
+## Handoff Update: CES archive and isolated prior-work review (2026-12-07)
+
+The active CES approach has been preserved in `archives/CES_current_approach_2026-12-07.zip`. The archive contains current CES runners, shared training/model dependencies, CES protocol notes, and results; it excludes raw CES files and legacy GLOBEM artifacts. The raw dataset was not changed.
+
+The iTransformer-style TAST run scored AUROC 0.6016 / balanced accuracy 0.5745 for seed 42. Across training seeds 42, 101, and 202 on one fixed participant-held-out test split, its mean was AUROC 0.5754 +/- 0.0229 / balanced accuracy 0.5590 +/- 0.0151. This is promising but not a stable improvement over both original models. Extra Trees reached AUROC 0.5766 / balanced accuracy 0.5668 in one run.
+
+Next: inspect the CHASE 2025 I-HOPE code in the isolated `research/prior_work/I-HOPE/` workspace; audit features, label, temporal alignment, participant split, metrics, settings, and leakage; reproduce the closest defensible baseline; then compare under an explicitly participant-disjoint, prior-only CES protocol. Keep prior-work code and outputs separate from active CES code. Preserve the project field: passive smartphone sensing for depression-related mental-health prediction. See `docs/CES_HANDOFF_PLAN.md`.
+
+
+## Handoff Update: I-HOPE repository audit and safe refinement (2026-12-07)
+
+The upstream clone remains pristine at `research/prior_work/I-HOPE/repo/` (commit `09e0a14`). A code-to-paper audit is at `research/prior_work/I-HOPE/REPOSITORY_AUDIT.md`; a separate working adaptation is at `research/prior_work/I-HOPE/refined/`. The raw CES dataset, current CES scripts, and prior CES archive were not modified by this review.
+
+Key repository findings: notebook PHQ-4 class thresholds differ from the CHASE paper; the notebook uses within-person 10-fold random validation and records the best fold per person; sensing is same-day; preprocessing/feature weights are computed before CV; and the committed notebook output averages these per-person maxima to 0.8783. This is not participant-disjoint generalization. The paper reports I-HOPE at 91%, which is not directly comparable to our prior-only held-out-user protocol.
+
+Safe-adaptation pilot: 35 daily features from 28 prior days, published paper cutoffs (0-3/4-6/7-9/10-12), 218 participants, 35,291 windows, fixed 174/44 participant split, three training seeds. Unweighted equal-score / PHQ-4-informed interaction-score / raw-35 MLPs had mean balanced accuracy 0.242 / 0.244 / 0.244 and macro-F1 0.217 / 0.223 / 0.239. Class-weighted real-example training raised balanced accuracy to 0.271 / 0.263 / 0.270, with macro-F1 0.221 / 0.215 / 0.255; weighted models hit the 50-epoch limit with convergence warnings. The five-score models largely missed minority classes; the raw 35-feature MLP had the strongest macro-F1 among these pilot variants. Do not claim this as a reproduction or improvement over published results.
+
+Next: refine on participant-grouped validation folds, select any training settings only within training participants, then evaluate on a new untouched participant split or report grouped cross-validation. Keep all work in `research/prior_work/I-HOPE/refined/`; do not modify the upstream clone or relabel the active CES experiment. Project field remains passive smartphone sensing for depression-related mental-health prediction.

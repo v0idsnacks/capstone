@@ -1,0 +1,15 @@
+# Local environments and caches
+.venv/
+.uv-cache/
+**/__pycache__/
+*.py[cod]
+
+# Raw CES data are read-only source material and must not be committed.
+data/CES_DATASET/
+
+# Keep upstream repositories as separate clones; do not vendor their history/data.
+research/prior_work/I-HOPE/repo/
+research/prior_work/GLOBEM/repo/
+
+# Generated model weights are reproducible artifacts, not source.
+research/experiments/ces_cuda/artifacts/
