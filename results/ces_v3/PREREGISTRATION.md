@@ -20,9 +20,13 @@ The workspace and `D:\Project` were searched read-only for `archives/CES_current
 - Input history for survey day `t`: sensing dates in `[t-28, t-1]`; survey-day/future sensing are prohibited.
 - Personal baseline uses only sensing dates `<= t-29`; at least 14 valid baseline days are required for a window to enter the primary deviation analysis. Fewer than 14 yields `cold_start`, excluded from primary and counted/reported separately.
 
+### Source and meaning of PHQ-4 cutoffs
+
+The PHQ-4 paper defines composite total-score bands as normal (0-2), mild (3-5), moderate (6-8), and severe (9-12): Kroenke et al., "An Ultra-Brief Screening Scale for Anxiety and Depression: The PHQ-4," *Psychosomatics* 50(6), 613-621 (2009), [publisher DOI](https://doi.org/10.1016/S0033-3182(09)70864-3). Thus `>=3` means mild-or-higher and `>=6` means moderate-or-higher PHQ-4 psychological distress. These are category-derived screening labels, not a clinical diagnosis or depression-specific PHQ-4 outcome; the PHQ-4 combines anxiety and depression items.
+
 ## Frozen feature set: `raw_daily_v3`
 
-Construction is documentation/schema-only and was fixed without examining PHQ-4 labels or model results. Start with the Daily Data Dictionary in source row order; retain every variable with `Time Period = full day` that is present in `sensing.csv` or `steps.csv`; exclude `uid`, `day`, and static `is_ios`. This yields 88 ordered daily measures (87 from `sensing.csv`, 1 from `steps.csv`). No dataset-global coverage threshold is used. Platform availability is retained as dictionary metadata; missingness is modeled in its own block. Any constant/all-missing handling is fit on outer-training participants only.
+Construction is documentation/schema-only and was fixed without examining PHQ-4 labels or model results. Start with the Daily Data Dictionary in source row order; retain every variable with `Time Period = full day` that is present in `sensing.csv` or `steps.csv`; exclude `uid`, `day`, and static `is_ios`. This yields 88 ordered daily measures (87 from `sensing.csv`, 1 from `steps.csv`). No dataset-global coverage threshold is used. Platform availability is retained as dictionary metadata; missingness is modeled in its own block. Within each outer fold, detect and drop any constant or all-missing feature using outer-training participants only; apply that fold's retained feature columns to validation/test without inspecting their distributions or recomputing the drop rule there.
 
 The ordered feature list follows. The machine-readable metadata and source table for each feature are in `raw_daily_v3_manifest.json`.
 
@@ -121,7 +125,7 @@ The ordered feature list follows. The machine-readable metadata and source table
 - `deviation`: for each channel, personal-baseline robust-z of 28-day mean; linear slope; SD; mean squared successive difference over adjacent valid calendar days; recent-7 minus prior-21 mean in personal-z units; weekday-minus-weekend mean in personal-z units; empirical within-person percentile rank of window mean against baseline values.
 - Personal baseline per channel: median and MAD from valid daily values at dates `<= t-29`; require at least 14 valid days for that channel. Robust scale is `1.4826*MAD`; when MAD is zero, use a fixed 1-unit denominator in the feature's documented units and clip robust z at [-10,10]. No label or held-out data are used.
 - `deviation+missingness`: deviation plus per-channel fraction missing and longest consecutive missing-day run in the 28-day window.
-- `static_baseline_only`: per-channel personal median and MAD, computed only from baseline dates `<= t-29`.
+- `static_baseline_only`: for each target survey at date `t`, per-channel personal median and MAD computed only from that participant's valid sensing observations dated `<= t-29`. No values dated t-28 or later may contribute; this is a causal pre-window baseline control.
 - `missingness_only`: per-channel fraction missing and longest consecutive missing-day run in the 28-day window.
 - Drop `is_ios` from all model inputs; retain it for participant/platform auditing and per-OS metrics.
 

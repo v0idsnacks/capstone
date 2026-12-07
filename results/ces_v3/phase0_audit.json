@@ -1,6 +1,13 @@
 {
   "audit_status": "complete; descriptive only; no model or test fold run",
   "python": "3.11.18",
+  "environment": {
+    "pytorch_installed": true,
+    "numpy_installed": true,
+    "pandas_installed": true,
+    "scikit_learn_installed": false,
+    "scipy_installed": false
+  },
   "data_rows": {
     "sensing": 216065,
     "steps": 176458,
@@ -56,6 +63,76 @@
       }
     }
   },
+  "binary_class_participant_counts": {
+    "ge3": {
+      "0": 214,
+      "1": 211
+    },
+    "ge6": {
+      "0": 218,
+      "1": 158
+    }
+  },
+  "row_to_window_reconciliation": {
+    "source_general_ema_rows": {
+      "rows": 217155,
+      "participants": 220
+    },
+    "rows_without_phq4_score": {
+      "rows": 181807,
+      "participants": 220
+    },
+    "phq4_labeled_survey_rows": {
+      "rows": 35348,
+      "participants": 218
+    },
+    "no_prior_28_day_sensing_rows": {
+      "rows": 57,
+      "participants": 37,
+      "positive_ge3_rows": 24,
+      "positive_rate_ge3": 0.42105263157894735
+    },
+    "rows_with_at_least_one_prior_28_day_sensing_day": {
+      "rows": 35291,
+      "participants": 218,
+      "positive_ge3_rows": 13298,
+      "positive_rate_ge3": 0.3768099515457199
+    },
+    "cold_start_lt14_baseline_days_all_rows": {
+      "rows": 2004,
+      "participants": 218,
+      "positive_ge3_rows": 656,
+      "positive_rate_ge3": 0.3273453093812375
+    },
+    "cold_start_lt14_baseline_days_with_prior_history": {
+      "rows": 1982,
+      "participants": 218,
+      "positive_ge3_rows": 646,
+      "positive_rate_ge3": 0.32593340060544906
+    },
+    "feature_eligible_rows_prior_history_and_at_least14_baseline_days": {
+      "rows": 33309,
+      "participants": 217,
+      "positive_ge3_rows": 12652,
+      "positive_rate_ge3": 0.37983728121528715
+    },
+    "baseline_ge14_but_no_prior_history_rows": {
+      "rows": 35,
+      "participants": 24,
+      "positive_ge3_rows": 14,
+      "positive_rate_ge3": 0.4
+    },
+    "earlier_logged_windows": 35291,
+    "difference_from_current_phq4_rows": 57,
+    "difference_observed_as_no_prior_28_day_sensing_rows": 57,
+    "legacy_reason_status": "The 57-row difference exactly matches current PHQ-4 rows with zero sensing days in [t-28,t-1]. The old runner is unavailable, so this is an arithmetic/data audit match, not verified old-code behavior."
+  },
+  "phq4_label_icc1_1": {
+    "estimate": 0.4878694883087653,
+    "method": "one-way random-effects ICC(1,1), unequal participant group-size correction",
+    "participants": 218,
+    "labeled_rows": 35348
+  },
   "labeled_windows_per_participant": {
     "min": 1,
     "median": 169.5,
@@ -93,6 +170,11 @@
   "consecutive_daily_survey_pairs": 2606,
   "lag1_phq4_score_correlation": 0.8730141434399716,
   "lag1_four_class_agreement": 0.8514965464313123,
+  "lag1_binary_survey_agreement": {
+    "ge3": 0.8837298541826554,
+    "ge6": 0.9458940905602455,
+    "consecutive_pairs": 2606
+  },
   "feature_audit": [
     {
       "feature": "act_in_vehicle_ep_0",
@@ -803,16 +885,5 @@
     "Outcome counts are descriptive; they did not determine the feature list.",
     "Coverage statistics are for audit only, not feature filtering.",
     "Survey rows are not yet converted to modeling windows and no model/test split was made."
-  ],
-  "environment": {
-    "python": "3.11.18",
-    "pytorch": "2.13.0+cu132",
-    "cuda_runtime": "13.2",
-    "cuda_available": true,
-    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
-    "numpy_installed": true,
-    "pandas_installed": true,
-    "scikit_learn_installed": false,
-    "scipy_installed": false
-  }
+  ]
 }

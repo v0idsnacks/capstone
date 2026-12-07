@@ -83,6 +83,7 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
     lag_total = []
     valid_prior_days = []
     baseline_days_n = []
+    window_audit_rows = []
     windows_by_os = {"iOS": 0, "Android": 0, "unknown": 0}
     participants_by_os = {"iOS": set(), "Android": set(), "unknown": set()}
     cold_start = 0
@@ -104,6 +105,7 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
         future_sensing_days_available += int(len(available) - available.searchsorted(t, side="right"))
         valid_prior_days.append(right - left)
         baseline_days_n.append(baseline_end_i)
+        window_audit_rows.append((row.uid, float(row.phq4_score), right - left, baseline_end_i))
         if baseline_end_i < 14:
             cold_start += 1
         os = "iOS" if participant_meta.get(row.uid) == 1 else "Android" if participant_meta.get(row.uid) == 0 else "unknown"
@@ -118,6 +120,62 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
             lag_total.extend(zip(prev[eligible].tolist(), group.loc[eligible, "phq4_score"].tolist()))
             lag_same_date.extend((group.loc[eligible, "class4"].to_numpy() == group["class4"].shift().loc[eligible].to_numpy()).tolist())
     lag_corr = float(pd.Series([a for a, _ in lag_total]).corr(pd.Series([b for _, b in lag_total]))) if len(lag_total) > 1 else None
+    window_audit = pd.DataFrame(window_audit_rows, columns=["uid", "phq4_score", "prior_days", "baseline_days"])
+    window_audit["ge3"] = window_audit["phq4_score"].ge(3)
+    window_audit["no_prior_history"] = window_audit["prior_days"].eq(0)
+    window_audit["cold_start"] = window_audit["baseline_days"].lt(14)
+    window_audit["cold_start_with_history"] = window_audit["cold_start"] & ~window_audit["no_prior_history"]
+    window_audit["feature_eligible"] = ~window_audit["cold_start"] & ~window_audit["no_prior_history"]
+
+    def row_group(mask):
+        group = window_audit.loc[mask]
+        return {"rows": int(len(group)), "participants": int(group["uid"].nunique()),
+                "positive_ge3_rows": int(group["ge3"].sum()),
+                "positive_rate_ge3": float(group["ge3"].mean()) if len(group) else None}
+
+    # One-way random-effects ICC(1,1), with the standard unequal-group-size k0 correction.
+    groups = labels.groupby("uid")["phq4_score"]
+    group_sizes = groups.size().to_numpy(dtype=float)
+    group_means = groups.mean().to_numpy(dtype=float)
+    grand_mean = float(labels["phq4_score"].mean())
+    ss_between = float(np.sum(group_sizes * (group_means - grand_mean) ** 2))
+    ss_within = float(sum(((g - g.mean()) ** 2).sum() for _, g in groups))
+    n_people = int(len(group_sizes))
+    n_labels = int(len(labels))
+    ms_between = ss_between / (n_people - 1)
+    ms_within = ss_within / (n_labels - n_people)
+    k0 = (n_labels - float(np.sum(group_sizes ** 2)) / n_labels) / (n_people - 1)
+    icc1 = (ms_between - ms_within) / (ms_between + (k0 - 1) * ms_within)
+
+    # Explicit consecutive-calendar-day agreement for the frozen binary outcomes.
+    lag_ge3 = []
+    lag_ge6 = []
+    for _, group in survey_lags:
+        group = group.sort_values("date")
+        consecutive = group["date"].diff().dt.days.eq(1)
+        if consecutive.any():
+            prev_score = group["phq4_score"].shift()
+            current_score = group["phq4_score"]
+            for cut, target in ((3, lag_ge3), (6, lag_ge6)):
+                valid = consecutive & prev_score.notna()
+                target.extend(((prev_score[valid] >= cut).to_numpy() == (current_score[valid] >= cut).to_numpy()).tolist())
+
+    missing_label_rows = ema["phq4_score"].isna()
+    row_reconciliation = {
+        "source_general_ema_rows": {"rows": int(len(ema)), "participants": int(ema["uid"].nunique())},
+        "rows_without_phq4_score": {"rows": int(missing_label_rows.sum()), "participants": int(ema.loc[missing_label_rows, "uid"].nunique())},
+        "phq4_labeled_survey_rows": {"rows": int(len(labels)), "participants": int(labels["uid"].nunique())},
+        "no_prior_28_day_sensing_rows": row_group(window_audit["no_prior_history"]),
+        "rows_with_at_least_one_prior_28_day_sensing_day": row_group(~window_audit["no_prior_history"]),
+        "cold_start_lt14_baseline_days_all_rows": row_group(window_audit["cold_start"]),
+        "cold_start_lt14_baseline_days_with_prior_history": row_group(window_audit["cold_start_with_history"]),
+        "feature_eligible_rows_prior_history_and_at_least14_baseline_days": row_group(window_audit["feature_eligible"]),
+        "baseline_ge14_but_no_prior_history_rows": row_group((~window_audit["cold_start"]) & window_audit["no_prior_history"]),
+        "earlier_logged_windows": 35291,
+        "difference_from_current_phq4_rows": int(len(labels) - 35291),
+        "difference_observed_as_no_prior_28_day_sensing_rows": int(window_audit["no_prior_history"].sum()),
+        "legacy_reason_status": "The 57-row difference exactly matches current PHQ-4 rows with zero sensing days in [t-28,t-1]. The old runner is unavailable, so this is an arithmetic/data audit match, not verified old-code behavior.",
+    }
     output = {
         "audit_status": "complete; descriptive only; no model or test fold run",
         "python": sys.version.split()[0],
@@ -133,6 +191,9 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
         "feature_count": len(feature_names),
         "feature_availability": {"All": sum(r["availability"] == "All" for r in feature_rows), "Android only": sum(r["availability"] == "Android only" for r in feature_rows), "iOS only": sum(r["availability"] == "iOS only" for r in feature_rows)},
         "outcome_counts": counts,
+        "binary_class_participant_counts": {name: {klass: val["participants"] for klass, val in counts[name].items()} for name in ("ge3", "ge6")},
+        "row_to_window_reconciliation": row_reconciliation,
+        "phq4_label_icc1_1": {"estimate": float(icc1), "method": "one-way random-effects ICC(1,1), unequal participant group-size correction", "participants": n_people, "labeled_rows": n_labels},
         "labeled_windows_per_participant": {"min": int(per_participant.min()), "median": float(per_participant.median()), "mean": float(per_participant.mean()), "max": int(per_participant.max())},
         "prior_sensing_days_per_labeled_window": {"median": float(np.median(valid_prior_days)), "mean": float(np.mean(valid_prior_days)), "windows_with_14_or_more": int(np.sum(np.asarray(valid_prior_days) >= 14))},
         "baseline_sensing_days_by_t_minus_29": {"median": float(np.median(baseline_days_n)), "windows_with_fewer_than_14": cold_start},
@@ -141,6 +202,7 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
         "consecutive_daily_survey_pairs": len(lag_total),
         "lag1_phq4_score_correlation": lag_corr,
         "lag1_four_class_agreement": float(np.mean(lag_same_date)) if lag_same_date else None,
+        "lag1_binary_survey_agreement": {"ge3": float(np.mean(lag_ge3)) if lag_ge3 else None, "ge6": float(np.mean(lag_ge6)) if lag_ge6 else None, "consecutive_pairs": int(len(lag_ge3))},
         "feature_audit": audit_features,
         "notes": ["Outcome counts are descriptive; they did not determine the feature list.", "Coverage statistics are for audit only, not feature filtering.", "Survey rows are not yet converted to modeling windows and no model/test split was made."],
     }
