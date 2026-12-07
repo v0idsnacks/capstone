@@ -1,0 +1,723 @@
+{
+  "name": "raw_daily_v3",
+  "source_dictionary": "data/CES_DATASET/Sensing/Data Dictionary (Daily).csv",
+  "construction_rule": "Include every variable whose dictionary Time Period is full day, appears in sensing.csv or steps.csv, and is not uid, day, or static is_ios. Preserve dictionary row order. Do not apply dataset-global observed-coverage or outcome/model-based feature filtering. Missingness is retained separately; any constant/all-missing feature handling in modeling must be fit on outer-training participants only.",
+  "feature_count": 88,
+  "features": [
+    {
+      "name": "act_in_vehicle_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Activity duration in vehicle",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "act_on_bike_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Activity duration on bike",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "act_on_foot_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Activity duration on foot",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "act_running_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "iOS only",
+      "description": "Activity duration running",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "act_still_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Activity duration still (no movement)",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "act_walking_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "iOS only",
+      "description": "Activity duration walking",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "audio_amp_mean_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Mean audio amplitude",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "audio_amp_std_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Standard deviation of audio amplitude",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "audio_convo_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Duration of detected conversations",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "audio_convo_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Number of detected conversations",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "audio_voice_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Ratio of detection of voice to number of inferences made during the period. Basically, it indicates of all the inferences made during this specific period, how much percentage of it had voice present (as opposed to noise).",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "call_in_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Duration of incoming call",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "call_in_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Number of incoming calls",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "call_miss_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Number of missed calls",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "call_out_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Duration of outgoing calls",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "call_out_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Number of outgoing calls",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "light_mean_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Light mean amplitude",
+      "unit": "lux",
+      "time_period": "full day"
+    },
+    {
+      "name": "light_std_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Light amplitude standard deviation",
+      "unit": "lux",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_dist_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Distance traveled",
+      "unit": "meter",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_visit_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Number of locations visited",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Mean audio amplitude at location types marked food (i.e., cafeterias)",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Mean audio amplitude at location types marked home (i.e., it is dorm when the classes are in-term and the student is in campus, otherwise its the home location as detected by our algorithm. )",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Mean audio amplitude at location types marked social (i.e., dorm halls, social places etc.)",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Mean audio amplitude at location types marked as dorms except the students' own dorm",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Mean audio amplitude at students' own dorm",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Mean audio amplitude at location types marked as study places (i.e., library, study halls, etc.)",
+      "unit": "No unit. The values are NOT RELATED to any concrete calibrated physical property. The values are therefore, just 16-bit digitalisation of electrical output from 0-100% (maximum voltage range of that microphone).",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Average ratio of detection of voice to number of inferences made during the period at food places. This answers, for every hour on average the user was at a food place, how much percentage of it had voice present (as opposed to noise).",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Average ratio of detection of voice to number of inferences made during the period at home. This answers, for every hour on average the user was at home, how much percentage of it had voice present (as opposed to noise).",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Average ratio of detection of voice to number of inferences made during the period at social places. This answers, for every hour on average the user was at a social place, how much percentage of it had voice present (as opposed to noise).",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Average ratio of detection of voice to number of inferences made during the period at others' dorm. This answers, for every hour on average the user was at others' dorm location, how much percentage of it had voice present (as opposed to noise).",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Average ratio of detection of voice to number of inferences made during the period at own dorm. This answers, for every hour on average the user was at their own dorm, how much percentage of it had voice present (as opposed to noise).",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Average ratio of detection of voice to number of inferences made during the period at study places. This answers, for every hour on average the user was at a study place, how much percentage of it had voice present (as opposed to noise).",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average duration of detected conversations within each hour a user spends at a food location. The scale ranges from 0 to 60 minutes; for example, a score of 40 indicates that, on average, conversations were detected for 40 minutes of each hour spent at the food place.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average duration of detected conversations within each hour a user spends at home. The scale ranges from 0 to 60 minutes; for example, a score of 40 indicates that, on average, conversations were detected for 40 minutes of each hour spent at home.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average duration of detected conversations within each hour a user spends at others' dorm location. The scale ranges from 0 to 60 minutes; for example, a score of 40 indicates that, on average, conversations were detected for 40 minutes of each hour spent at others' dorm location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average duration of detected conversations within each hour a user spends at a social location. The scale ranges from 0 to 60 minutes; for example, a score of 40 indicates that, on average, conversations were detected for 40 minutes of each hour spent at the social location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average duration of detected conversations within each hour a user spends at a study location. The scale ranges from 0 to 60 minutes; for example, a score of 40 indicates that, on average, conversations were detected for 40 minutes of each hour spent at the study location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average duration of detected conversations within each hour a user spends at dorm. The scale ranges from 0 to 60 minutes; for example, a score of 40 indicates that, on average, conversations were detected for 40 minutes of each hour spent at the dorm.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_convo_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average number of detected conversation within each hour a user spends at food locations.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_convo_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average number of detected conversation within each hour a user spends at others' dorm.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_convo_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average number of detected conversation within each hour a user spends at their own dorm.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_convo_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average number of detected conversation within each hour a user spends at social locations.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_convo_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average number of detected conversation within each hour a user spends at study places.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_convo_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "This metric represents the average number of detected conversation within each hour a user spends at home.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at food locations",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_health_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at health locations (student clinic)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at home (when in residence, it refers to dorm and when not in residence it is the significant place as identified by our algorithm during the night i.e., potentially their home)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_leisure_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at leisure places (for example, local grocery store, CVS, common ground/green etc)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at others' dorms",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at own dorm",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at social locations",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at study locations",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_workout_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at workout locations (sport center, football field, gym etc.)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_worship_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Time spent at religious places on campus (church, chapel etc.)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_still",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "This metric measures the average amount of time, expressed in minutes, that a user remains stationary within each hour spent at a food location. The value can range from 0 to 60 minutes. For instance, a value of 40 indicates that, on average, the user was still for 40 minutes of every hour they were at the food location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_still",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "This metric measures the average amount of time, expressed in minutes, that a user remains stationary within each hour spent at home. The value can range from 0 to 60 minutes. For instance, a value of 40 indicates that, on average, the user was still for 40 minutes of every hour they were at their home.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_still",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "This metric measures the average amount of time, expressed in minutes, that a user remains stationary within each hour spent at others' dorms. The value can range from 0 to 60 minutes. For instance, a value of 40 indicates that, on average, the user was still for 40 minutes of every hour they were at others' dorms.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_still",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "This metric measures the average amount of time, expressed in minutes, that a user remains stationary within each hour spent at their own dorm. The value can range from 0 to 60 minutes. For instance, a value of 40 indicates that, on average, the user was still for 40 minutes of every hour they were at their own dorm.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_still",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "This metric measures the average amount of time, expressed in minutes, that a user remains stationary within each hour spent at a social location. The value can range from 0 to 60 minutes. For instance, a value of 40 indicates that, on average, the user was still for 40 minutes of every hour they were at a social location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_still",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "This metric measures the average amount of time, expressed in minutes, that a user remains stationary within each hour spent at a study location. The value can range from 0 to 60 minutes. For instance, a value of 40 indicates that, on average, the user was still for 40 minutes of every hour they were at a study location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average amount of time that a user uses the phone in unlocked state (i.e., total phone usage duration) within each hour spent at a food location. The value can range from 0 to 60 minutes. A value of 40, for instance, indicates that, on average, the user was using phone for 40 minutes of every hour they were at a food location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average amount of time that a user uses the phone in unlocked state (i.e., total phone usage duration) within each hour spent at home. The value can range from 0 to 60 minutes. A value of 40, for instance, indicates that, on average, the user was using phone for 40 minutes of every hour they were at home.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average amount of time that a user uses the phone in unlocked state (i.e., total phone usage duration) within each hour spent at others' dorm. The value can range from 0 to 60 minutes. A value of 40, for instance, indicates that, on average, the user was using phone for 40 minutes of every hour they were at others' dorm.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average amount of time that a user uses the phone in unlocked state (i.e., total phone usage duration) within each hour spent at their own dorm. The value can range from 0 to 60 minutes. A value of 40, for instance, indicates that, on average, the user was using phone for 40 minutes of every hour they were at their own dorm.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average amount of time that a user uses the phone in unlocked state (i.e., total phone usage duration) within each hour spent at a social location. The value can range from 0 to 60 minutes. A value of 40, for instance, indicates that, on average, the user was using phone for 40 minutes of every hour they were at a social location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average amount of time that a user uses the phone in unlocked state (i.e., total phone usage duration) within each hour spent at a study location. The value can range from 0 to 60 minutes. A value of 40, for instance, indicates that, on average, the user was using phone for 40 minutes of every hour they were at a study location.",
+      "unit": "minutes",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_food_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average number of times the user unlocks the phone within each hour spent at a food location.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_home_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average number of times the user unlocks the phone within each hour spent at home.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_other_dorm_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average number of times the user unlocks the phone within each hour spent at others' dorm.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_self_dorm_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average number of times the user unlocks the phone within each hour spent at their own dorm.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_social_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average number of times the user unlocks the phone within each hour spent at a social location.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_study_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Average number of times the user unlocks the phone within each hour spent at a study location.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "loc_max_dis_from_campus_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Maximum distance travelled away from campus",
+      "unit": "meters",
+      "time_period": "full day"
+    },
+    {
+      "name": "other_playing_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "iOS only",
+      "description": "This metric tracks the total length of audio sessions, including any form of audio-based media like music or video, being played on the phone. It tallies the cumulative time spent on audio playback.",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "other_playing_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "iOS only",
+      "description": "This metric tracks the frequency of audio sessions, including any form of audio-based media like music or video, being played on the phone. It tallies the number of times audio was played.",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "quality_activity",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Quality of activity data (max=24)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "quality_audio",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Quality of audio data (max=24)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "quality_light",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Quality of light data (max=24)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "quality_loc",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Quality of location data (max=24)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "sleep_duration",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Sleep duration (based on our predictive model https://dl.acm.org/doi/10.4108/icst.pervasivehealth.2013.252148 )",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "sleep_end",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Sleep end time",
+      "unit": "This metric measures time in 7.5-hour epochs starting at 8 PM. For example, a value of \"0\" corresponds to 8 PM, and increments are based on this starting point. If the value is \"40\", it translates to 5.33 hours (40 divided by 7.5) after 8 PM, making it approximately 1:20 AM (i.e, 7.5 (9 PM) + 7.5 (10 PM) + 7.5 (11 PM) + 7.5 (12 AM) + 7.5 (1 AM) == 37.5. Now remaining 2.5 is equal to 20 minutes.)",
+      "time_period": "full day"
+    },
+    {
+      "name": "sleep_start",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Sleep start time",
+      "unit": "This metric measures time in 7.5-hour epochs starting at 8 PM. For example, a value of \"0\" corresponds to 8 PM, and increments are based on this starting point. If the value is \"40\", it translates to 5.33 hours (40 divided by 7.5) after 8 PM, making it approximately 1:20 AM",
+      "time_period": "full day"
+    },
+    {
+      "name": "sms_in_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Number of incoming SMS",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "sms_out_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "Android only",
+      "description": "Number of outgoing SMS",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "unlock_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Amount of time that a user uses the phone in unlocked state (i.e., total phone usage duration)",
+      "unit": "seconds",
+      "time_period": "full day"
+    },
+    {
+      "name": "unlock_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "availability": "All",
+      "description": "Number of lock/unlocks",
+      "unit": "",
+      "time_period": "full day"
+    },
+    {
+      "name": "sleep_heathkit_dur",
+      "source": "Sensing/sensing.csv",
+      "availability": "iOS only",
+      "description": "Sleep duration (based on iOS health kit)",
+      "unit": "hours",
+      "time_period": "full day"
+    },
+    {
+      "name": "step_ep_0",
+      "source": "Sensing/steps.csv",
+      "availability": "iOS only",
+      "description": "Number of steps",
+      "unit": "",
+      "time_period": "full day"
+    }
+  ],
+  "excluded_static_context": [
+    "uid",
+    "day",
+    "is_ios"
+  ],
+  "not_included": [
+    "hourly features",
+    "circadian ep_1/ep_2/ep_3 features",
+    "EMA/survey fields",
+    "engineered ratios not documented as raw daily variables"
+  ]
+}

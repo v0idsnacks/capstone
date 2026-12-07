@@ -1,0 +1,818 @@
+{
+  "audit_status": "complete; descriptive only; no model or test fold run",
+  "python": "3.11.18",
+  "data_rows": {
+    "sensing": 216065,
+    "steps": 176458,
+    "labeled_ema_rows": 35348
+  },
+  "participants": {
+    "sensing": 220,
+    "labeled": 218
+  },
+  "feature_count": 88,
+  "feature_availability": {
+    "All": 41,
+    "Android only": 41,
+    "iOS only": 6
+  },
+  "outcome_counts": {
+    "class4": {
+      "0": {
+        "windows": 25280,
+        "participants": 218
+      },
+      "1": {
+        "windows": 7340,
+        "participants": 194
+      },
+      "2": {
+        "windows": 1804,
+        "participants": 139
+      },
+      "3": {
+        "windows": 924,
+        "participants": 77
+      }
+    },
+    "ge3": {
+      "0": {
+        "windows": 22026,
+        "participants": 214
+      },
+      "1": {
+        "windows": 13322,
+        "participants": 211
+      }
+    },
+    "ge6": {
+      "0": {
+        "windows": 31577,
+        "participants": 218
+      },
+      "1": {
+        "windows": 3771,
+        "participants": 158
+      }
+    }
+  },
+  "labeled_windows_per_participant": {
+    "min": 1,
+    "median": 169.5,
+    "mean": 162.14678899082568,
+    "max": 441
+  },
+  "prior_sensing_days_per_labeled_window": {
+    "median": 28.0,
+    "mean": 26.465995247255854,
+    "windows_with_14_or_more": 33839
+  },
+  "baseline_sensing_days_by_t_minus_29": {
+    "median": 436.0,
+    "windows_with_fewer_than_14": 2004
+  },
+  "leakage_audit": {
+    "survey_windows_with_same_day_sensing_present_but_excluded": 35289,
+    "future_sensing_days_present_but_excluded_across_survey_windows": 21969906,
+    "window_rule": "only dates t-28 through t-1; baseline ends at t-29"
+  },
+  "platform_counts": {
+    "iOS": {
+      "windows": 28436,
+      "participants": 193
+    },
+    "Android": {
+      "windows": 6912,
+      "participants": 25
+    },
+    "unknown": {
+      "windows": 0,
+      "participants": 0
+    }
+  },
+  "consecutive_daily_survey_pairs": 2606,
+  "lag1_phq4_score_correlation": 0.8730141434399716,
+  "lag1_four_class_agreement": 0.8514965464313123,
+  "feature_audit": [
+    {
+      "feature": "act_in_vehicle_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.05169387526473142
+    },
+    {
+      "feature": "act_on_bike_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.05304563492961721
+    },
+    {
+      "feature": "act_on_foot_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.23824848614037608
+    },
+    {
+      "feature": "act_running_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.09993255288591717
+    },
+    {
+      "feature": "act_still_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.19350903885071477
+    },
+    {
+      "feature": "act_walking_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.41389035916139627
+    },
+    {
+      "feature": "audio_amp_mean_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53539,
+      "row_coverage": 0.24779117395228287,
+      "participants_with_value": 125,
+      "between_participant_variance_fraction": 0.5100747645097484
+    },
+    {
+      "feature": "audio_amp_std_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53539,
+      "row_coverage": 0.24779117395228287,
+      "participants_with_value": 125,
+      "between_participant_variance_fraction": 0.5042459064088913
+    },
+    {
+      "feature": "audio_convo_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.4489537087107379
+    },
+    {
+      "feature": "audio_convo_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.532873716409066
+    },
+    {
+      "feature": "audio_voice_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.47448501283601097
+    },
+    {
+      "feature": "call_in_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.1355551838441017
+    },
+    {
+      "feature": "call_in_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.29347340425157203
+    },
+    {
+      "feature": "call_miss_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 1.9164867776313068
+    },
+    {
+      "feature": "call_out_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.09568193181499221
+    },
+    {
+      "feature": "call_out_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.20754908816798354
+    },
+    {
+      "feature": "light_mean_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 22845,
+      "row_coverage": 0.10573207136741258,
+      "participants_with_value": 34,
+      "between_participant_variance_fraction": 0.04924695457145788
+    },
+    {
+      "feature": "light_std_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 22845,
+      "row_coverage": 0.10573207136741258,
+      "participants_with_value": 34,
+      "between_participant_variance_fraction": 0.04413520115287604
+    },
+    {
+      "feature": "loc_dist_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 172565,
+      "row_coverage": 0.7986716960174022,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.0015240329051205521
+    },
+    {
+      "feature": "loc_visit_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 174881,
+      "row_coverage": 0.8093906926156481,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.16567445621236787
+    },
+    {
+      "feature": "loc_food_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 16020,
+      "row_coverage": 0.07414435470807396,
+      "participants_with_value": 124,
+      "between_participant_variance_fraction": 0.5566146364838528
+    },
+    {
+      "feature": "loc_home_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 35609,
+      "row_coverage": 0.16480688681646727,
+      "participants_with_value": 124,
+      "between_participant_variance_fraction": 0.467104088071949
+    },
+    {
+      "feature": "loc_social_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 7354,
+      "row_coverage": 0.03403605396524194,
+      "participants_with_value": 124,
+      "between_participant_variance_fraction": 0.5969105886422409
+    },
+    {
+      "feature": "loc_other_dorm_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 9027,
+      "row_coverage": 0.04177909425404392,
+      "participants_with_value": 125,
+      "between_participant_variance_fraction": 0.413468492362112
+    },
+    {
+      "feature": "loc_self_dorm_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 19714,
+      "row_coverage": 0.09124106171753871,
+      "participants_with_value": 124,
+      "between_participant_variance_fraction": 0.5202223453409501
+    },
+    {
+      "feature": "loc_study_audio_amp",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 17688,
+      "row_coverage": 0.08186425381251013,
+      "participants_with_value": 124,
+      "between_participant_variance_fraction": 0.4676406745313075
+    },
+    {
+      "feature": "loc_food_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53313,
+      "row_coverage": 0.246745192418948,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.5464064076672497
+    },
+    {
+      "feature": "loc_home_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 137481,
+      "row_coverage": 0.6362946335593456,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.35765352488335006
+    },
+    {
+      "feature": "loc_social_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25350,
+      "row_coverage": 0.11732580473468632,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.5036715565573214
+    },
+    {
+      "feature": "loc_other_dorm_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 31852,
+      "row_coverage": 0.14741860088399325,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.37117953391914094
+    },
+    {
+      "feature": "loc_self_dorm_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 65403,
+      "row_coverage": 0.30270057621549074,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.37583971433967056
+    },
+    {
+      "feature": "loc_study_audio_voice",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 59180,
+      "row_coverage": 0.27389905815379634,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.4114577693569903
+    },
+    {
+      "feature": "loc_food_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53313,
+      "row_coverage": 0.246745192418948,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.4398160528864954
+    },
+    {
+      "feature": "loc_home_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 137481,
+      "row_coverage": 0.6362946335593456,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.3316646298196746
+    },
+    {
+      "feature": "loc_other_dorm_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 31852,
+      "row_coverage": 0.14741860088399325,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.3365110514698666
+    },
+    {
+      "feature": "loc_social_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25350,
+      "row_coverage": 0.11732580473468632,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.4536402108833838
+    },
+    {
+      "feature": "loc_study_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 59180,
+      "row_coverage": 0.27389905815379634,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.4071929037035965
+    },
+    {
+      "feature": "loc_self_dorm_convo_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 65403,
+      "row_coverage": 0.30270057621549074,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.349778619231712
+    },
+    {
+      "feature": "loc_food_convo_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53313,
+      "row_coverage": 0.246745192418948,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.435871261531276
+    },
+    {
+      "feature": "loc_other_dorm_convo_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 31852,
+      "row_coverage": 0.14741860088399325,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.3902913750615764
+    },
+    {
+      "feature": "loc_self_dorm_convo_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 65403,
+      "row_coverage": 0.30270057621549074,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.4480735694958638
+    },
+    {
+      "feature": "loc_social_convo_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25350,
+      "row_coverage": 0.11732580473468632,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.4713322340630176
+    },
+    {
+      "feature": "loc_study_convo_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 59180,
+      "row_coverage": 0.27389905815379634,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.4293304152253767
+    },
+    {
+      "feature": "loc_home_convo_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 137481,
+      "row_coverage": 0.6362946335593456,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.38196669565120467
+    },
+    {
+      "feature": "loc_food_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.09189427515970279
+    },
+    {
+      "feature": "loc_health_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.008821721001177117
+    },
+    {
+      "feature": "loc_home_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.1636193886785022
+    },
+    {
+      "feature": "loc_leisure_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.22069947403082116
+    },
+    {
+      "feature": "loc_other_dorm_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.06170553445753313
+    },
+    {
+      "feature": "loc_self_dorm_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.12470750798884483
+    },
+    {
+      "feature": "loc_social_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.0757659579223961
+    },
+    {
+      "feature": "loc_study_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.12809043895843583
+    },
+    {
+      "feature": "loc_workout_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.1473613391750715
+    },
+    {
+      "feature": "loc_worship_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 215213,
+      "row_coverage": 0.996056742184065,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.11438837053288634
+    },
+    {
+      "feature": "loc_food_still",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53313,
+      "row_coverage": 0.246745192418948,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.2565329679419404
+    },
+    {
+      "feature": "loc_home_still",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 137481,
+      "row_coverage": 0.6362946335593456,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.2338872413479165
+    },
+    {
+      "feature": "loc_other_dorm_still",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 31852,
+      "row_coverage": 0.14741860088399325,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.1358035259088247
+    },
+    {
+      "feature": "loc_self_dorm_still",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 65403,
+      "row_coverage": 0.30270057621549074,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.25008931489599345
+    },
+    {
+      "feature": "loc_social_still",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25350,
+      "row_coverage": 0.11732580473468632,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.27688024786114956
+    },
+    {
+      "feature": "loc_study_still",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 59180,
+      "row_coverage": 0.27389905815379634,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.23449514716535105
+    },
+    {
+      "feature": "loc_food_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53313,
+      "row_coverage": 0.246745192418948,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.24503696214651263
+    },
+    {
+      "feature": "loc_home_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 137481,
+      "row_coverage": 0.6362946335593456,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.25258806818662366
+    },
+    {
+      "feature": "loc_other_dorm_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 31852,
+      "row_coverage": 0.14741860088399325,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.16099185156651752
+    },
+    {
+      "feature": "loc_self_dorm_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 65403,
+      "row_coverage": 0.30270057621549074,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.26444835654698284
+    },
+    {
+      "feature": "loc_social_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25350,
+      "row_coverage": 0.11732580473468632,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.19757231541416304
+    },
+    {
+      "feature": "loc_study_unlock_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 59180,
+      "row_coverage": 0.27389905815379634,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.18810514860142255
+    },
+    {
+      "feature": "loc_food_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 53313,
+      "row_coverage": 0.246745192418948,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.3718637232155108
+    },
+    {
+      "feature": "loc_home_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 137481,
+      "row_coverage": 0.6362946335593456,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.35037354824819333
+    },
+    {
+      "feature": "loc_other_dorm_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 31852,
+      "row_coverage": 0.14741860088399325,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.2944405132084803
+    },
+    {
+      "feature": "loc_self_dorm_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 65403,
+      "row_coverage": 0.30270057621549074,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.39212736404026244
+    },
+    {
+      "feature": "loc_social_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25350,
+      "row_coverage": 0.11732580473468632,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.39592991916875636
+    },
+    {
+      "feature": "loc_study_unlock_num",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 59180,
+      "row_coverage": 0.27389905815379634,
+      "participants_with_value": 216,
+      "between_participant_variance_fraction": 0.3862199846660101
+    },
+    {
+      "feature": "loc_max_dis_from_campus_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 170439,
+      "row_coverage": 0.7888320644250573,
+      "participants_with_value": 218,
+      "between_participant_variance_fraction": 0.16257113683116103
+    },
+    {
+      "feature": "other_playing_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 190961,
+      "row_coverage": 0.8838127415361118,
+      "participants_with_value": 199,
+      "between_participant_variance_fraction": 0.30510138918666974
+    },
+    {
+      "feature": "other_playing_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 190961,
+      "row_coverage": 0.8838127415361118,
+      "participants_with_value": 199,
+      "between_participant_variance_fraction": 0.30586373460741334
+    },
+    {
+      "feature": "quality_activity",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.44705284551338026
+    },
+    {
+      "feature": "quality_audio",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.593471477843284
+    },
+    {
+      "feature": "quality_light",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.7022160982359333
+    },
+    {
+      "feature": "quality_loc",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.3449823441853934
+    },
+    {
+      "feature": "sleep_duration",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.29247517133996076
+    },
+    {
+      "feature": "sleep_end",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.19964506467554705
+    },
+    {
+      "feature": "sleep_start",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.2185985129463379
+    },
+    {
+      "feature": "sms_in_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.43538508096763107
+    },
+    {
+      "feature": "sms_out_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 25105,
+      "row_coverage": 0.11619188670076135,
+      "participants_with_value": 35,
+      "between_participant_variance_fraction": 0.42519497743485485
+    },
+    {
+      "feature": "unlock_duration_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.3773614754284118
+    },
+    {
+      "feature": "unlock_num_ep_0",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 216065,
+      "row_coverage": 1.0,
+      "participants_with_value": 220,
+      "between_participant_variance_fraction": 0.511105224189077
+    },
+    {
+      "feature": "sleep_heathkit_dur",
+      "source": "Sensing/sensing.csv",
+      "nonmissing_rows": 78864,
+      "row_coverage": 0.3650012727651401,
+      "participants_with_value": 181,
+      "between_participant_variance_fraction": 0.31589621978960475
+    },
+    {
+      "feature": "step_ep_0",
+      "source": "Sensing/steps.csv",
+      "nonmissing_rows": 168377,
+      "row_coverage": 0.7792886399925948,
+      "participants_with_value": 198,
+      "between_participant_variance_fraction": 0.14970820123678166
+    }
+  ],
+  "notes": [
+    "Outcome counts are descriptive; they did not determine the feature list.",
+    "Coverage statistics are for audit only, not feature filtering.",
+    "Survey rows are not yet converted to modeling windows and no model/test split was made."
+  ],
+  "environment": {
+    "python": "3.11.18",
+    "pytorch": "2.13.0+cu132",
+    "cuda_runtime": "13.2",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "numpy_installed": true,
+    "pandas_installed": true,
+    "scikit_learn_installed": false,
+    "scipy_installed": false
+  }
+}

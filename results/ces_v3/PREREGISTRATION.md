@@ -1,0 +1,158 @@
+# CES v3 preregistration
+
+**Status:** Frozen before any v3 model/test-fold run. Phase 0 only; no v3 model has been trained.
+**Date:** 2026-12-08
+
+## Phase 0 environment
+
+Python 3.11.18; PyTorch 2.13.0+cu132; CUDA runtime 13.2; CUDA available with NVIDIA GeForce RTX 3050 Laptop GPU. NumPy and pandas are installed. scikit-learn and SciPy are not installed; Phase 0 uses neither.
+
+## Scope and recovery decision
+
+The workspace and `D:\Project` were searched read-only for `archives/CES_current_approach_2026-12-07.zip`, root Git history/stash/reflog, `src/ces_experiment.py`, and filename-pattern backups under `D:\Project`. None was found. The workspace initially had no root `.git`; the I-HOPE and GLOBEM clones are separate repositories and are not recovery sources. The user approved a new feature set named `raw_daily_v3`. The old 29-feature runner/manifest is lost; v3 will not call this set raw29 or claim an exact old-baseline comparison. Historical metrics are excluded from v3 result tables.
+
+## Frozen tasks and labels
+
+- **Primary:** binary outcome `PHQ-4 total >= 3`.
+- **Secondary:** binary outcome `PHQ-4 total >= 6`.
+- **Regression:** PHQ-4 total score; report Spearman correlation and MAE against a train-participant mean predictor.
+- **Diagnostic only:** four classes 0-3, 4-6, 7-9, 10-12.
+- Input history for survey day `t`: sensing dates in `[t-28, t-1]`; survey-day/future sensing are prohibited.
+- Personal baseline uses only sensing dates `<= t-29`; at least 14 valid baseline days are required for a window to enter the primary deviation analysis. Fewer than 14 yields `cold_start`, excluded from primary and counted/reported separately.
+
+## Frozen feature set: `raw_daily_v3`
+
+Construction is documentation/schema-only and was fixed without examining PHQ-4 labels or model results. Start with the Daily Data Dictionary in source row order; retain every variable with `Time Period = full day` that is present in `sensing.csv` or `steps.csv`; exclude `uid`, `day`, and static `is_ios`. This yields 88 ordered daily measures (87 from `sensing.csv`, 1 from `steps.csv`). No dataset-global coverage threshold is used. Platform availability is retained as dictionary metadata; missingness is modeled in its own block. Any constant/all-missing handling is fit on outer-training participants only.
+
+The ordered feature list follows. The machine-readable metadata and source table for each feature are in `raw_daily_v3_manifest.json`.
+
+1. `act_in_vehicle_ep_0` | All; Sensing/sensing.csv
+2. `act_on_bike_ep_0` | All; Sensing/sensing.csv
+3. `act_on_foot_ep_0` | Android only; Sensing/sensing.csv
+4. `act_running_ep_0` | iOS only; Sensing/sensing.csv
+5. `act_still_ep_0` | All; Sensing/sensing.csv
+6. `act_walking_ep_0` | iOS only; Sensing/sensing.csv
+7. `audio_amp_mean_ep_0` | Android only; Sensing/sensing.csv
+8. `audio_amp_std_ep_0` | Android only; Sensing/sensing.csv
+9. `audio_convo_duration_ep_0` | Android only; Sensing/sensing.csv
+10. `audio_convo_num_ep_0` | Android only; Sensing/sensing.csv
+11. `audio_voice_ep_0` | Android only; Sensing/sensing.csv
+12. `call_in_duration_ep_0` | Android only; Sensing/sensing.csv
+13. `call_in_num_ep_0` | Android only; Sensing/sensing.csv
+14. `call_miss_num_ep_0` | Android only; Sensing/sensing.csv
+15. `call_out_duration_ep_0` | Android only; Sensing/sensing.csv
+16. `call_out_num_ep_0` | Android only; Sensing/sensing.csv
+17. `light_mean_ep_0` | Android only; Sensing/sensing.csv
+18. `light_std_ep_0` | Android only; Sensing/sensing.csv
+19. `loc_dist_ep_0` | All; Sensing/sensing.csv
+20. `loc_visit_num_ep_0` | All; Sensing/sensing.csv
+21. `loc_food_audio_amp` | Android only; Sensing/sensing.csv
+22. `loc_home_audio_amp` | Android only; Sensing/sensing.csv
+23. `loc_social_audio_amp` | Android only; Sensing/sensing.csv
+24. `loc_other_dorm_audio_amp` | Android only; Sensing/sensing.csv
+25. `loc_self_dorm_audio_amp` | Android only; Sensing/sensing.csv
+26. `loc_study_audio_amp` | Android only; Sensing/sensing.csv
+27. `loc_food_audio_voice` | Android only; Sensing/sensing.csv
+28. `loc_home_audio_voice` | Android only; Sensing/sensing.csv
+29. `loc_social_audio_voice` | Android only; Sensing/sensing.csv
+30. `loc_other_dorm_audio_voice` | Android only; Sensing/sensing.csv
+31. `loc_self_dorm_audio_voice` | Android only; Sensing/sensing.csv
+32. `loc_study_audio_voice` | Android only; Sensing/sensing.csv
+33. `loc_food_convo_duration` | Android only; Sensing/sensing.csv
+34. `loc_home_convo_duration` | Android only; Sensing/sensing.csv
+35. `loc_other_dorm_convo_duration` | Android only; Sensing/sensing.csv
+36. `loc_social_convo_duration` | Android only; Sensing/sensing.csv
+37. `loc_study_convo_duration` | Android only; Sensing/sensing.csv
+38. `loc_self_dorm_convo_duration` | Android only; Sensing/sensing.csv
+39. `loc_food_convo_num` | Android only; Sensing/sensing.csv
+40. `loc_other_dorm_convo_num` | Android only; Sensing/sensing.csv
+41. `loc_self_dorm_convo_num` | Android only; Sensing/sensing.csv
+42. `loc_social_convo_num` | Android only; Sensing/sensing.csv
+43. `loc_study_convo_num` | Android only; Sensing/sensing.csv
+44. `loc_home_convo_num` | Android only; Sensing/sensing.csv
+45. `loc_food_dur` | All; Sensing/sensing.csv
+46. `loc_health_dur` | All; Sensing/sensing.csv
+47. `loc_home_dur` | All; Sensing/sensing.csv
+48. `loc_leisure_dur` | All; Sensing/sensing.csv
+49. `loc_other_dorm_dur` | All; Sensing/sensing.csv
+50. `loc_self_dorm_dur` | All; Sensing/sensing.csv
+51. `loc_social_dur` | All; Sensing/sensing.csv
+52. `loc_study_dur` | All; Sensing/sensing.csv
+53. `loc_workout_dur` | All; Sensing/sensing.csv
+54. `loc_worship_dur` | All; Sensing/sensing.csv
+55. `loc_food_still` | All; Sensing/sensing.csv
+56. `loc_home_still` | All; Sensing/sensing.csv
+57. `loc_other_dorm_still` | All; Sensing/sensing.csv
+58. `loc_self_dorm_still` | All; Sensing/sensing.csv
+59. `loc_social_still` | All; Sensing/sensing.csv
+60. `loc_study_still` | All; Sensing/sensing.csv
+61. `loc_food_unlock_duration` | All; Sensing/sensing.csv
+62. `loc_home_unlock_duration` | All; Sensing/sensing.csv
+63. `loc_other_dorm_unlock_duration` | All; Sensing/sensing.csv
+64. `loc_self_dorm_unlock_duration` | All; Sensing/sensing.csv
+65. `loc_social_unlock_duration` | All; Sensing/sensing.csv
+66. `loc_study_unlock_duration` | All; Sensing/sensing.csv
+67. `loc_food_unlock_num` | All; Sensing/sensing.csv
+68. `loc_home_unlock_num` | All; Sensing/sensing.csv
+69. `loc_other_dorm_unlock_num` | All; Sensing/sensing.csv
+70. `loc_self_dorm_unlock_num` | All; Sensing/sensing.csv
+71. `loc_social_unlock_num` | All; Sensing/sensing.csv
+72. `loc_study_unlock_num` | All; Sensing/sensing.csv
+73. `loc_max_dis_from_campus_ep_0` | All; Sensing/sensing.csv
+74. `other_playing_duration_ep_0` | iOS only; Sensing/sensing.csv
+75. `other_playing_num_ep_0` | iOS only; Sensing/sensing.csv
+76. `quality_activity` | All; Sensing/sensing.csv
+77. `quality_audio` | Android only; Sensing/sensing.csv
+78. `quality_light` | Android only; Sensing/sensing.csv
+79. `quality_loc` | All; Sensing/sensing.csv
+80. `sleep_duration` | All; Sensing/sensing.csv
+81. `sleep_end` | All; Sensing/sensing.csv
+82. `sleep_start` | All; Sensing/sensing.csv
+83. `sms_in_num_ep_0` | Android only; Sensing/sensing.csv
+84. `sms_out_num_ep_0` | Android only; Sensing/sensing.csv
+85. `unlock_duration_ep_0` | All; Sensing/sensing.csv
+86. `unlock_num_ep_0` | All; Sensing/sensing.csv
+87. `sleep_heathkit_dur` | iOS only; Sensing/sensing.csv
+88. `step_ep_0` | iOS only; Sensing/steps.csv
+
+## Frozen feature blocks
+
+- `raw_daily_v3`: 28-day mean per raw_daily_v3 channel; missingness excluded from this block.
+- `deviation`: for each channel, personal-baseline robust-z of 28-day mean; linear slope; SD; mean squared successive difference over adjacent valid calendar days; recent-7 minus prior-21 mean in personal-z units; weekday-minus-weekend mean in personal-z units; empirical within-person percentile rank of window mean against baseline values.
+- Personal baseline per channel: median and MAD from valid daily values at dates `<= t-29`; require at least 14 valid days for that channel. Robust scale is `1.4826*MAD`; when MAD is zero, use a fixed 1-unit denominator in the feature's documented units and clip robust z at [-10,10]. No label or held-out data are used.
+- `deviation+missingness`: deviation plus per-channel fraction missing and longest consecutive missing-day run in the 28-day window.
+- `static_baseline_only`: per-channel personal median and MAD, computed only from baseline dates `<= t-29`.
+- `missingness_only`: per-channel fraction missing and longest consecutive missing-day run in the 28-day window.
+- Drop `is_ios` from all model inputs; retain it for participant/platform auditing and per-OS metrics.
+
+## Metrics and decision rules
+
+- Primary metrics: AUROC and balanced accuracy. Also report sensitivity, specificity, accuracy, macro-F1, and AUPRC.
+- Thresholds are selected on inner-validation participants to maximize balanced accuracy; freeze them before outer-test evaluation.
+- Fit Platt calibration, feature scaling, imputation, feature handling, and all hyperparameters using outer-training/inner-validation participants only.
+- Include majority, stratified-random, L2/elastic-net logistic, ridge regression, and <=32-unit regularized MLP models. TAST/iTransformer-TAST are comparison-only if a CES-safe implementation can be recovered/ported into v3; they are not imported from I-HOPE/GLOBEM.
+- Mild/none class weighting only. Per-window training weight is `1 / number of retained training windows for that participant`. Training stride 7 days is primary; stride 1 is an ablation.
+
+## Evaluation plan (pre-registered; not yet run)
+
+- Generalization: participant-level stratification by each participant's maximum PHQ-4 category; 5 outer folds repeated for seeds 0,1,2,3,4 (25 outer evaluations). Participants never cross train/validation/test within a repeat.
+- Inner validation: hold out about 20% of outer-training participants for early stopping, calibration, threshold, and hyperparameter choices.
+- Controls on identical folds: static-baseline-only, missingness-only, and at least 100 training-participant label-permutation null repeats for the primary model. Permute participant label trajectories among training participants within training-window-count quartiles; resample donor trajectories by normalized time rank to each recipients' length. Never permute or inspect outer-test labels for training.
+- Uncertainty: participant-cluster bootstrap with 1000 resamples over pooled out-of-fold predictions for 95% intervals; report fold/repeat mean and SD; paired participant-bootstrap model differences.
+- Report each fold's class counts in windows and participants, test participant count, and per-OS metrics.
+- Stop and audit before reporting if any model reaches BA > 0.65 or AUROC > 0.70.
+
+## Personalization track (separate; not unseen-participant generalization)
+
+For each held-out participant, sort surveys chronologically. Adaptation set is the first k labeled windows for k in {0,3,5,10,20}; purge at least 28 days so adaptation/test sensing windows do not overlap. Compare global/no-adaptation, per-person intercept recalibration, last-layer fine-tuning regularized toward global weights, last-label persistence, and personal running-mean label. Report qualifying participant counts and participant-bootstrap learning curves. Label all such results `within-person, chronological; not comparable to unseen-participant generalization`.
+
+## Historical context and limitations
+
+The old `src/ces_experiment.py`, exact 29-feature manifest, `results/`, and archive were not recoverable from the workspace or available root Git history. Earlier logged numbers may appear only as historical context in the final report, with an explicit statement that the runner was lost and the feature/protocol comparison is not exact. They must not appear in v3 result tables. Raw CES data remain read-only. This dataset has few minority-class participants, 32 Android participants, noisy self-report labels, one college-student population, and an effective sample size closer to participants than windows. The planned study is exploratory.
+
+## Phase gate
+
+Phase 0 audit and protocol assertions are recorded in `phase0_audit.json`, `raw_daily_v3_coverage.csv`, and `tests/test_no_leak.py`. The audit is descriptive only; no model or test fold has been run. Same-day sensing can exist in the source data and is explicitly excluded by the frozen window rule.
+
+
+Only Phase 0 (manifest, preregistration, data audit, leakage assertions) is authorized now. Do not run model/test-fold evaluations or begin Phase 1 until the user reviews and approves the Phase 0 summary.
