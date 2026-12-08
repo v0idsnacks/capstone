@@ -1,0 +1,8 @@
+table_label,uid,generated_same_day_rows,reference_df2_rows,row_count_difference
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,0ba15aa0582c5e825710d42fe3eb231d,208,205,3
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,169d3212668c4eed434dafd32e33c946,322,319,3
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,7d2c632a05bbb03ca97555d61be83c41,385,383,2
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,8617ddac1f48b148e3683738519b2e7a,154,0,154
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,ad15fc229da933fbf1fc0f92fc9b55a3,1,0,1
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,d1075cae00d6198eb840ad42a2df742c,252,251,1
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,ea716dd032aaa0dcf8bfa36b1811917f,9,0,9

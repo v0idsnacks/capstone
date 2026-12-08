@@ -1,0 +1,122 @@
+table_label,uid,n_rows,present_classes,n_present_classes,balanced_accuracy_present_classes,macro_f1_present_classes,all_four_classes
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,0107c61e54459068bb83f6be2058d65d,190,"[0, 1, 2, 3]",4,0.3579560856600705,0.3812438584998362,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,03a0ce5623bfeb8aa3113605f7682215,180,"[0, 1, 2, 3]",4,0.36710858585858586,0.361359126984127,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,0947cdc8e87a0a45a012aa387ccedbcd,186,"[0, 1, 2]",3,0.47859807639870106,0.5051979650519797,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,0ab7acb36e6c710a7733c1c24e566bb3,180,"[0, 1]",2,0.5,0.4642857142857143,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,0ba15aa0582c5e825710d42fe3eb231d,205,"[0, 1, 2, 3]",4,0.318326867726192,0.3130374635459508,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,0f727c1018c74fbb7142e8c7a77840d6,210,"[0, 1, 2]",3,0.40165631469979296,0.41020715269106395,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,107c06248d28377b345ae06e5bda10c1,197,"[0, 1, 2, 3]",4,0.41506734707084153,0.39351313607401583,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,12f90c19f2c2b74ec542b62e74e7cad1,177,"[0, 1, 2, 3]",4,0.3074229691876751,0.30009556574923546,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,1618e7f7049efc1a0fbe48af6fda8e57,167,"[0, 1, 2, 3]",4,0.5234684138000784,0.5080948826668005,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,169d3212668c4eed434dafd32e33c946,319,"[0, 1]",2,0.5,0.4838187702265372,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,17fb1517cc9d7e416782bffb8edd9070,246,"[0, 1, 2, 3]",4,0.34678205520299715,0.35123530423811433,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,1d0fa4dfa0545bedeaa6045c70b6d19c,160,"[0, 1, 2, 3]",4,0.41760110294117647,0.3931890027780438,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,1d2263527eed2a54e88d340fb8e55308,380,"[0, 1, 2, 3]",4,0.4143686373430706,0.4057773780502237,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,1df93e607e693903c6fce6054a0a67c5,190,"[0, 1, 2]",3,0.4819121447028423,0.4880240276620984,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,1ff6d7f34acb354430e7323a35ff7703,200,"[0, 1, 2, 3]",4,0.3167300091213135,0.3313950313950314,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,20b8c420e5a7abcb07f11aab23e42923,191,"[0, 1]",2,0.625,0.6960212201591511,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,212521733ea8eeff63d997dc0213c692,183,"[0, 1]",2,0.5555555555555556,0.550920245398773,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,23d00aa2ae3eb2c224734960f2391885,200,"[0, 1, 2]",3,0.3333333333333333,0.32124352331606215,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,284784fd7319c4e33b0bf1dc90c1a610,176,"[0, 1, 2, 3]",4,0.3333333333333333,0.35589171974522293,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,2b3d267f18830c3c257b382edabef246,294,"[0, 1, 2]",3,0.3397435897435897,0.3064717461231936,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,2cc3f6274987ee627ab9be37181536eb,181,"[0, 1, 2, 3]",4,0.4704640075208165,0.4690986296081837,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,2d06da49889845dc3af964bafb630b0a,170,"[0, 1, 2, 3]",4,0.3101808101808102,0.31164021164021166,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,2de8db6af975b72ac70440ede29e1cfb,198,"[0, 1, 2]",3,0.3452380952380953,0.3308209283336474,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,2f706716305bceab3969e0f457da16b4,213,"[0, 1, 2]",3,0.5109057609057609,0.5421864098734955,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,30b497738f121ad199afb509889f6cfe,166,"[0, 1, 2, 3]",4,0.35365853658536583,0.3689748598071955,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,3569e2f520db9014b4acc4227a6421c1,275,"[0, 1, 2, 3]",4,0.37789059112588524,0.37621686524429665,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,35cf1abf179310dc33907d953f590366,374,"[0, 1]",2,0.5,0.49798657718120803,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,3bb377ba0acb7d8916010184df36aa57,206,"[0, 1]",2,0.5,0.4963325183374083,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,3dad5f11680b432159b65838119ab87e,205,"[0, 1, 2, 3]",4,0.4384499924000608,0.42516563064366464,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,422875809be551a4ec179466aa8300ba,271,"[0, 1]",2,0.5,0.49250936329588013,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,45555d3305e255895b11695c179a98cd,168,"[1, 2, 3]",3,0.4607182940516274,0.4510340335450252,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,46562035189535f838d640973dbb222e,275,[0],1,1.0,1.0,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,46b53cdf4d639d54e894d92b6dff817f,350,"[0, 1]",2,0.5,0.4992846924177396,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,4eeb9f06b3ff630aa8f81fd23e1dfe7b,184,"[0, 1]",2,0.75,0.8319634703196347,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,51ac1dd0849798d75614176ebff633be,180,"[0, 1, 2]",3,0.5265008643721515,0.542125243510548,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,557b44c8daf2ddb5d02313f20f2505b9,184,"[0, 1, 2, 3]",4,0.3457090687766281,0.3492001049042749,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,5580eba4ad4d1266854f3fec95266bd2,212,"[0, 1, 2]",3,0.45563156373446384,0.4447320487009874,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,58863d024fc04ff1c3082e2c81e14cf2,166,[0],1,1.0,1.0,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,5c446b55e04c641913c09fd39d01d32b,239,"[0, 1, 2]",3,0.4158169934640523,0.40949029184323305,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,5e1d4d2718012c036ea65bfe3c80c0e7,184,"[0, 1, 2, 3]",4,0.45862366985361636,0.5164912760238713,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,5fa34bfca33d0ced12ea991006fbc934,199,"[0, 1, 2]",3,0.3333333333333333,0.32994923857868025,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,600713d94c8ebe9f12f7d12c6479a131,278,"[0, 1, 2]",3,0.4317230273752013,0.44424457259756983,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,62e43e3420646eaa7ecb44636abda31a,241,"[0, 1, 2, 3]",4,0.39190868655154365,0.3970483692097705,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,63e8142ef2fdd89aec0630ce6070831d,169,"[0, 1, 2, 3]",4,0.43376388530095583,0.43239415623136557,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,64f2d26b3835e5fa744c35f1709e9c39,173,"[0, 1, 2]",3,0.4928288288288288,0.502906738721035,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,6683f5d8f1730b0fce6c1fd8b46ab76f,208,"[0, 1]",2,0.7565710039936844,0.757372153788727,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,6b22ac2851e90cebdb6bcc50288e031c,323,"[0, 1, 2]",3,0.3333333333333333,0.329153605015674,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,6c4cf48742a55153dd574133a73a6932,279,"[0, 1, 2, 3]",4,0.48218409673934665,0.47325254615945267,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,6ed487d275984c8c141d40ad10664f46,239,"[0, 1]",2,0.5,0.48822269807280516,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,713a6a94988cc13bf0bb50ad0cb0a015,175,"[0, 1, 2, 3]",4,0.371999661933739,0.3504570172393845,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,73e13f8273906f7f43a077f95ec48e7d,387,"[0, 1, 2]",3,0.41638584911122695,0.42660943549250946,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,791c580346256bca5c697d19170a50b5,239,"[0, 1]",2,0.5,0.4893162393162393,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,79d8490ab94fc7cd6530b1f22593d708,215,"[0, 1, 2]",3,0.44963503649635034,0.4537037037037037,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,7a5f7cc91bafe10c9708342bb197ea58,171,"[0, 1, 2, 3]",4,0.42568108974358976,0.4380448318804483,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,7d2c632a05bbb03ca97555d61be83c41,383,"[0, 1, 2, 3]",4,0.3287865235539654,0.32915298098935003,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,7dcfc929e033d32b768ff4b51bd6a748,173,"[0, 1, 2, 3]",4,0.34207978682616363,0.3255454262116254,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,7e22b6d9cb821d7004409da02d95cb64,188,"[0, 1]",2,0.5333333333333333,0.5430555555555555,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,800994037be85bdfd6b3e43be70d02b3,211,"[0, 1, 2, 3]",4,0.46277288255634713,0.4646641090271085,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,8391d8b451084771d0affcc26e34d773,217,"[0, 1, 2]",3,0.49689886239675857,0.4878196950367535,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,83a37a7ffd416a2e0a863c86166a97c8,175,"[0, 1, 2]",3,0.4482758620689655,0.48161978259065635,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,83e4705b8ead02d2659f4d4241183e17,263,"[0, 1, 2, 3]",4,0.3648304877971158,0.3476219426974144,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,84120765740b5395aa49a2feb12fbb43,200,"[0, 1, 2, 3]",4,0.3799019607843137,0.36637630662020904,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,862f10a8c357e957a59d122077b3a5ad,438,"[0, 1, 2]",3,0.3888888888888889,0.4068437629078893,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,86a13f6d0bb7070ca042d60b2a582c4c,231,"[0, 1, 2, 3]",4,0.27586206896551724,0.27964658292527145,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,8730e74690f38a87355bf45b00fc220e,197,"[0, 1, 2, 3]",4,0.41609447004608296,0.42272178304787,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,87d88cba80cd67d705f61405fbe40da9,250,"[0, 1, 2, 3]",4,0.4168396274172319,0.4362167206994793,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,8c0c301d93ca93cae5c090caf21816ec,241,"[0, 1, 2, 3]",4,0.4823396838085087,0.5084429044009882,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,8c644d8cbd193c5575bb826a8abaa245,166,"[0, 1, 2, 3]",4,0.29514563106796116,0.274604743083004,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,8c8ee0b0491acee56e6346c2af5c6cf4,186,"[0, 1, 2]",3,0.5034951802132728,0.5088826059589948,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,8ccf6026d9114437e881d73faa34ea51,197,"[0, 1, 2, 3]",4,0.35,0.33345918281735043,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,920e275acd8721dad396513f4d7c99ea,248,"[0, 1, 2]",3,0.449958065417948,0.4469001055200585,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,964412e1937376da4b5a70412a600bc9,196,"[0, 1, 2]",3,0.4013228285186266,0.4092368230299264,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,96cf40f9d3b2d69466161000cd69ae5c,161,"[0, 1, 2, 3]",4,0.39962289263531503,0.39753623188405796,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,97487f1632fbab90426f6760a0fe94ea,164,"[0, 1, 2]",3,0.48920105355575066,0.47241529410112754,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,993b20b5d910d05b5d79e0de71386a49,211,"[0, 1]",2,0.6685876623376623,0.7179144385026739,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,a23be0935798553a76b4e74cfc1740f1,260,"[0, 1, 2]",3,0.345679012345679,0.33809523809523806,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,a2949761d01e0f82cdbcc71231431959,191,"[0, 1, 2, 3]",4,0.47950038138825324,0.4750587250587251,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,a4fcfc9e92d6861285d6c5979d2fd54b,184,"[0, 1, 2, 3]",4,0.3779402863583236,0.40278538038607803,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,a7cb6ba9ef6b3878a4284b0d63afecd7,315,"[0, 1, 2, 3]",4,0.36686125525080304,0.38635705909484175,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,aa77ecb82c267ad01e9899413f072025,219,"[0, 1]",2,0.6944444444444444,0.766682808716707,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,ac23ab17a31d1abeea72e408ac5871c1,187,"[0, 1, 2, 3]",4,0.35563788659793816,0.3471558768070396,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,ac70fe1f8115ac361f2023269c011c3e,234,"[0, 1, 2, 3]",4,0.3375624483043838,0.32120842572062086,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,aeeb186fafcc356f44cae870555f4a0d,441,[0],1,1.0,1.0,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,b1fed5ab5fbd8a1b2fd93b925849a11c,204,"[0, 1, 2]",3,0.4375,0.4817007977629739,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,b3db52ffec3adfc49eb061af2f2f2846,180,"[0, 1, 2, 3]",4,0.4302109181141439,0.4171237187556195,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,b5dea997cb5e8f17d428c5047a9a1c08,170,"[0, 1]",2,0.5,0.486404833836858,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,b855dfddb71e240c1990b539533cd1f6,182,"[0, 1]",2,0.5192307692307693,0.49994504890647323,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,bc3ae668f5930dcab54b63a9cfd0896d,173,"[0, 1, 2, 3]",4,0.32740324594257175,0.30241935483870963,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,bd6de07de02a8c2e98018a1c7daecc87,348,"[0, 1]",2,0.5073529411764706,0.4610637265099508,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,bdefb86f43d463ae4475291ec837f7d7,190,"[0, 1, 2]",3,0.4636777751138815,0.45395127748068925,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,c0fec81b63a711ebc1c29a5df6e21b07,220,"[0, 1]",2,0.5,0.4774346793349169,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,c21283c11daebb61004b688f04c27715,193,"[0, 1]",2,0.5,0.4960835509138381,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,c31fd374e5d8227a31bf8f06f0402b96,165,"[0, 1]",2,0.5,0.49848024316109424,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,c37f9221f44e9ca35a49180dc05a7587,416,"[0, 1, 2, 3]",4,0.2685185185185185,0.26520171286905564,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,c703d4732f997328085fad609ecd6656,206,"[0, 1]",2,0.5714285714285714,0.6175742574257426,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,d038cb570b5de5840c0677e72d2ba198,188,"[0, 1, 2, 3]",4,0.3544871794871795,0.31751962560386476,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,d060bfe5da35b9cbd05e3dc33e167092,180,"[0, 1, 2]",3,0.5092374950320786,0.5351417004048583,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,d1075cae00d6198eb840ad42a2df742c,251,"[0, 1, 2, 3]",4,0.36003554538346505,0.3543771043771044,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,d1cd5ab675681cd980ee4dd212d8c53c,187,"[0, 1, 2]",3,0.5519904931669637,0.525364758698092,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,d2c8a48736cfe925440115558db860ee,220,"[0, 1, 2, 3]",4,0.2992811890838207,0.2930555555555555,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,d86f28a1830ecec98f00cd0fddf8b1ef,243,"[0, 1, 2, 3]",4,0.4187200073827981,0.41435800879133183,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,dfba04a156c13a94753a56bbbdd58969,214,"[0, 1, 2]",3,0.3611111111111111,0.37495354886659227,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,e06024d216d36ef2d7cddc8a67cf77a7,217,"[0, 1, 2, 3]",4,0.3064264950166113,0.28946360153256706,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,e1b0f11a76278ee3f33e48e2d81b50d0,202,"[0, 1]",2,0.5,0.4846938775510204,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,e3d27e46b8e06963920efb69f95df6fc,214,"[0, 1, 2]",3,0.4542443064182195,0.4700950390605563,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,e535002d3f0d00b98ff8a34754d6472b,191,"[0, 1, 2, 3]",4,0.3608826754385965,0.3535674778761062,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,e60e86c5e68c34e34f69aa9257eb977b,160,"[0, 1, 2]",3,0.3333333333333333,0.3291139240506329,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,e8811b53add5bfb32640af600ba33399,188,"[0, 1, 2, 3]",4,0.29645390070921984,0.29698483166851647,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,e946e1f85b5de2dba4edcf1aebbfdc0a,185,"[0, 1, 2, 3]",4,0.3350530660377359,0.3075110864745011,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,eb5b94ef4672c2971d18f0d95d51f892,204,"[0, 1]",2,0.7357472021066491,0.7667682926829269,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,f0db9e3e8b9b5080e5752383cceb34f6,205,"[0, 1, 2, 3]",4,0.5601233069256325,0.5766829119707585,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,f17129feb37d5dcec17728f50d7beb95,193,"[0, 1, 2]",3,0.5101815971430742,0.5071010860484545,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,f3e1995993cccfe83056a8deb2e315ff,172,"[0, 1, 2, 3]",4,0.4418958953988745,0.4361547983107616,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,f40ed30e72159a5c839a43fe97e0c905,310,"[0, 1, 2]",3,0.41211842307102314,0.4354378102895304,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,f4d488e3c8096842b645280d8f01ae43,244,"[0, 1]",2,0.6956320094443039,0.7186940417494543,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,f5529fbae87a8d170937d3e39d5a63cc,165,"[0, 1, 2, 3]",4,0.38658694846125324,0.36970480499892266,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,f663e0d08f34a40d5930a3298bc8e98e,170,"[0, 1]",2,0.573170731707317,0.5679326120107472,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,fc26652471ae91bdbbc11a8be89c362c,309,"[0, 1, 2, 3]",4,0.34270572263993315,0.3235776607293635,True
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,fc73375dda5e5460f7088c78654a945e,246,"[0, 1]",2,0.5416666666666666,0.5533179267084847,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,fe8ddda4ae8c71f7054ca024b82f5c98,169,"[0, 1, 2]",3,0.443912812333865,0.4685896406259247,False
+I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.,ffc4b142e017c162ed4db7b05414fc4b,338,"[0, 1]",2,0.5,0.49249249249249244,False

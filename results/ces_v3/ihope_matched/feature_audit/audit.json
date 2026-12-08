@@ -1,0 +1,85 @@
+{
+  "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+  "same_day_rows": 35289,
+  "prior_only_target_rows": 35348,
+  "same_day_source_uids": 218,
+  "reference_rows": 35116,
+  "reference_uids": 215,
+  "row_count_mismatched_uids": 7,
+  "generated_rows_not_in_reference_by_uid_count": 173,
+  "reference_df2_new_present_at_expected_repo_path": false,
+  "available_reference_schema": [
+    "uid",
+    "phq4_category",
+    "leisure_score",
+    "me_score",
+    "phone_score",
+    "sleep_score",
+    "social_score"
+  ],
+  "regenerated_raw_features": 35,
+  "engineered_features": [
+    "(call_in_num_ep_0+call_out_num_ep_0) /(call_in_duration_ep_0+call_out_duration_ep_0)",
+    "loc_home_unlock_num/loc_home_unlock_duration",
+    "loc_other_dorm_unlock_num/ loc_other_dorm_unlock_duration",
+    "loc_self_dorm_unlock_num/ loc_self_dorm_unlock_duration",
+    "loc_social_unlock_num/ loc_social_unlock_duration",
+    "loc_study_unlock_num/loc_study_unlock_duration",
+    "unlock_num_ep_0/ unlock_duration_ep_0",
+    "sleep_end - sleep_start"
+  ],
+  "feature_correlation_status": "not computable at the raw feature level: reference contains only five scores and lacks date; no df2_new.csv present",
+  "same_day_join": "Sensing.sensing.csv joined to EMA.general_ema.csv by uid/day, nonmissing phq4_score; 59 valid EMA rows had no sensing day",
+  "prior_window": "calendar [t-28,t-1], mean of available daily values; ratios computed from summed source numerators/denominators; no day imputation",
+  "row_alignment_mismatches": [
+    {
+      "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+      "uid": "0ba15aa0582c5e825710d42fe3eb231d",
+      "generated_same_day_rows": 208,
+      "reference_df2_rows": 205,
+      "row_count_difference": 3
+    },
+    {
+      "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+      "uid": "169d3212668c4eed434dafd32e33c946",
+      "generated_same_day_rows": 322,
+      "reference_df2_rows": 319,
+      "row_count_difference": 3
+    },
+    {
+      "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+      "uid": "7d2c632a05bbb03ca97555d61be83c41",
+      "generated_same_day_rows": 385,
+      "reference_df2_rows": 383,
+      "row_count_difference": 2
+    },
+    {
+      "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+      "uid": "8617ddac1f48b148e3683738519b2e7a",
+      "generated_same_day_rows": 154,
+      "reference_df2_rows": 0,
+      "row_count_difference": 154
+    },
+    {
+      "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+      "uid": "ad15fc229da933fbf1fc0f92fc9b55a3",
+      "generated_same_day_rows": 1,
+      "reference_df2_rows": 0,
+      "row_count_difference": 1
+    },
+    {
+      "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+      "uid": "d1075cae00d6198eb840ad42a2df742c",
+      "generated_same_day_rows": 252,
+      "reference_df2_rows": 251,
+      "row_count_difference": 1
+    },
+    {
+      "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+      "uid": "ea716dd032aaa0dcf8bfa36b1811917f",
+      "generated_same_day_rows": 9,
+      "reference_df2_rows": 0,
+      "row_count_difference": 9
+    }
+  ]
+}
