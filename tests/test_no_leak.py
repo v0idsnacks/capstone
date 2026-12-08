@@ -2,12 +2,14 @@
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
 import torch
 
 from src.ces_v3.features import build_feature_blocks
 from src.ces_v3.protocol import assert_participant_disjoint, assert_window_dates, prior_window_days
 from src.ces_v3.splits import repeated_participant_stratified_folds
 from src.ces_v3.tensors import CESWindowTensorDataset, TrainOnlyRobustScaler
+from src.ces_v3.personalization import AdaptedPatchedTAST, support_query_indices
 
 
 class LeakageAssertions(unittest.TestCase):
@@ -129,6 +131,17 @@ class LeakageAssertions(unittest.TestCase):
                 self.assertTrue(set(fold.train_participants).isdisjoint(fold.test_participants))
                 held_out.extend(fold.test_participants)
             self.assertCountEqual(held_out, labels.uid.unique().tolist())
+
+    def test_fsa_adapter_is_small_and_support_query_purge_is_chronological(self):
+        adapter_model = AdaptedPatchedTAST(adapter_kind="film")
+        self.assertLessEqual(sum(p.numel() for p in adapter_model.adapter.parameters()), 100)
+        dates = pd.date_range("2024-01-01", periods=80, freq="D")
+        meta = pd.DataFrame({"uid": ["person-a"] * len(dates), "survey_day": dates, "eligible": True})
+        indices = np.arange(len(meta))
+        support, query = support_query_indices(meta, indices, 3, purge_days=28)
+        self.assertEqual(len(support), 3)
+        self.assertGreaterEqual(pd.Timestamp(meta.loc[query[0], "survey_day"]),
+                                pd.Timestamp(meta.loc[support[-1], "survey_day"]) + pd.Timedelta(days=28))
 
 
 if __name__ == "__main__":
