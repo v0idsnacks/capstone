@@ -1,0 +1,58 @@
+{
+  "rows": 35348,
+  "participants": 218,
+  "cold_start_rows": 2004,
+  "cold_start_participants": 218,
+  "no_prior_rows": 41,
+  "eligible_rows": 33325,
+  "per_window_shapes": {
+    "X_raw": [
+      28,
+      88
+    ],
+    "X_personal_deviation": [
+      28,
+      88
+    ],
+    "M": [
+      28,
+      88
+    ],
+    "Delta": [
+      28,
+      88
+    ],
+    "no_prior": [
+      28,
+      88
+    ]
+  },
+  "lazy_full_dataset_shapes": {
+    "X_raw": [
+      35348,
+      28,
+      88
+    ],
+    "X_personal_deviation": [
+      35348,
+      28,
+      88
+    ],
+    "M": [
+      35348,
+      28,
+      88
+    ],
+    "Delta": [
+      35348,
+      28,
+      88
+    ],
+    "no_prior": [
+      35348,
+      28,
+      88
+    ]
+  },
+  "status": "lazy tensor construction; requires explicit outer-training IDs before raw scaling; no model or fold was run"
+}

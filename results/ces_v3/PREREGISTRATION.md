@@ -1,6 +1,6 @@
 # CES v3 preregistration
 
-**Status:** Frozen before any v3 model/test-fold run. Phase 0 only; no v3 model has been trained.
+**Status:** Phase 0 approved. Phase 1 feature/tensor/splitter plumbing is preregistered; no v3 model has been trained and no evaluation fold has been run.
 **Date:** 2026-12-08
 
 ## Phase 0 environment
@@ -26,7 +26,7 @@ The PHQ-4 paper defines composite total-score bands as normal (0-2), mild (3-5),
 
 ## Frozen feature set: `raw_daily_v3`
 
-Construction is documentation/schema-only and was fixed without examining PHQ-4 labels or model results. Start with the Daily Data Dictionary in source row order; retain every variable with `Time Period = full day` that is present in `sensing.csv` or `steps.csv`; exclude `uid`, `day`, and static `is_ios`. This yields 88 ordered daily measures (87 from `sensing.csv`, 1 from `steps.csv`). No dataset-global coverage threshold is used. Platform availability is retained as dictionary metadata; missingness is modeled in its own block. Within each outer fold, detect and drop any constant or all-missing feature using outer-training participants only; apply that fold's retained feature columns to validation/test without inspecting their distributions or recomputing the drop rule there.
+Construction is documentation/schema-only and was fixed without examining PHQ-4 labels or model results. Start with the Daily Data Dictionary in source row order; retain every variable with `Time Period = full day` that is present in `sensing.csv` or `steps.csv`; exclude `uid`, `day`, and static `is_ios`. This yields 88 ordered daily measures (87 from `sensing.csv`, 1 from `steps.csv`). The daily feature table is the outer join of those source tables on participant/date; step-only dates are retained for `step_ep_0`. No dataset-global coverage threshold is used. Platform availability is retained as dictionary metadata; missingness is modeled in its own block. Within each outer fold, detect and drop any constant or all-missing feature using outer-training participants only; apply that fold's retained feature columns to validation/test without inspecting their distributions or recomputing the drop rule there.
 
 The ordered feature list follows. The machine-readable metadata and source table for each feature are in `raw_daily_v3_manifest.json`.
 
@@ -124,10 +124,17 @@ The ordered feature list follows. The machine-readable metadata and source table
 - `raw_daily_v3`: 28-day mean per raw_daily_v3 channel; missingness excluded from this block.
 - `deviation`: for each channel, personal-baseline robust-z of 28-day mean; linear slope; SD; mean squared successive difference over adjacent valid calendar days; recent-7 minus prior-21 mean in personal-z units; weekday-minus-weekend mean in personal-z units; empirical within-person percentile rank of window mean against baseline values.
 - Personal baseline per channel: median and MAD from valid daily values at dates `<= t-29`; require at least 14 valid days for that channel. Robust scale is `1.4826*MAD`; when MAD is zero, use a fixed 1-unit denominator in the feature's documented units and clip robust z at [-10,10]. No label or held-out data are used.
+- The window-level `cold_start` flag preserves the Phase 0 definition: fewer than 14 dated rows in `sensing.csv` at or before `t-29`. Step-only dates remain available to the step channel and are included in feature-specific baseline values, but do not count toward this broad-sensing cold-start gate. Each channel's own baseline support is separately determined from its valid observations.
 - `deviation+missingness`: deviation plus per-channel fraction missing and longest consecutive missing-day run in the 28-day window.
 - `static_baseline_only`: for each target survey at date `t`, per-channel personal median and MAD computed only from that participant's valid sensing observations dated `<= t-29`. No values dated t-28 or later may contribute; this is a causal pre-window baseline control.
 - `missingness_only`: per-channel fraction missing and longest consecutive missing-day run in the 28-day window.
 - Drop `is_ios` from all model inputs; retain it for participant/platform auditing and per-OS metrics.
+
+## Sequence tensors (Phase 1 implementation; not trained)
+
+Each survey window is a 28 x 88 sequence for days `t-28` through `t-1`. `M` marks observed raw daily values. `Delta[d,f]` is the elapsed calendar-day gap since the most recent valid value for feature `f` at or before sequence day `d`, capped at 28 and divided by 28. Before the first valid value in a window it is 1.0. `no_prior[d,f]` is true until a valid value has appeared in that window. Neither tensor uses the survey day or a later day.
+
+`X_raw` uses a training-participant-only per-feature median center and `(p95-p5)` scale, fitted from daily observations belonging only to outer-training participants; zero/nonfinite scales fall back to 1. Transform as `(value - median)/(p95-p5)`, clip to [-5,5], and fill missing values with 0 while preserving `M`. `X_personal_deviation` uses each participant's per-feature median and raw MAD from that participant's days `<=t-29`; it requires at least 14 valid values for that feature, uses a 1-unit fallback for zero MAD, clips to [-5,5], and fills missing/unavailable transformed values with 0. The `no_prior` tensor records prefix history; cold-start windows with fewer than 14 `sensing.csv` baseline days are excluded from primary analysis.
 
 ## Metrics and decision rules
 
@@ -146,17 +153,30 @@ The ordered feature list follows. The machine-readable metadata and source table
 - Report each fold's class counts in windows and participants, test participant count, and per-OS metrics.
 - Stop and audit before reporting if any model reaches BA > 0.65 or AUROC > 0.70.
 
+## TAST-GRL hypotheses for CES (pre-registered; no models trained)
+
+GLOBEM evaluated domain-adversarial learning (DANN) for longitudinal sensing generalization. The CES `TAST-GRL` name below denotes our proposed combination of a temporal-attention encoder with a gradient-reversal domain head; it is not a claim that GLOBEM reported this exact model. GLOBEM metrics and sample results must never be placed in CES result tables. The domain label remains undecided until the project owner reviews `domain_options.json`.
+
+- **H1:** TAST using personal-deviation sequences (`TAST-dev`) will outperform TAST using raw sequences (`TAST-raw`) on the primary PHQ-4 >=3 task.
+- **H2:** TAST-raw will outperform regularized logistic regression on the same raw_daily_v3 channel set and identical outer folds; logistic regression uses the frozen 28-day per-channel mean representation.
+- **H3:** TAST-GRL will outperform the same TAST model without GRL on identical folds, conditional on an approved domain definition. Do not run this comparison until the domain is approved.
+- **H4:** TAST with observed mask M, elapsed-time tensor Delta, and no_prior will outperform the same TAST model using values X only.
+- Test each hypothesis using paired participant-cluster bootstrap differences on identical folds, resampling participants with all their out-of-fold windows together. Use 1,000 bootstrap replicates and report 95% intervals for AUROC differences; balanced-accuracy differences are secondary. No fold may use a participant in both training and held-out sets.
+
+Fixed TAST defaults: standard sinusoidal positional encoding, temporal patch size P=4 days, d_model=48, 2 encoder layers, dropout=0.25, Time2Vec disabled, and weight decay=1e-3. The small inner-validation grid is Time2Vec {off,on}, P in {1,4,7} days, and weight decay in {1e-4, 1e-3, 1e-2}; all other listed defaults remain fixed. Configuration selection uses inner-validation participants only. Outer-test results must not be inspected to select a configuration, threshold, feature handling, or stopping point.
+
+The proposed adversarial/domain-generalization motivation is informed by the GLOBEM paper's DANN experiments, not by transferring any GLOBEM results: Xu et al., "GLOBEM: Cross-Dataset Generalization of Longitudinal Human Behavior Modeling," IMWUT 6(4), 2022, [DOI](https://doi.org/10.1145/3569485).
+
+The CES dictionaries contain no explicit cohort, term, wave, or year field. `is_ios` is the fallback domain option, but 14 participants have both platform values in their sensing history (all CES sensing participants: 185 iOS-only, 21 Android-only, 14 mixed; PHQ-4-labeled participants: 184, 20, 14). The domain rule is intentionally pending project-owner approval; do not train/evaluate GRL until approved.
+
 ## Personalization track (separate; not unseen-participant generalization)
 
 For each held-out participant, sort surveys chronologically. Adaptation set is the first k labeled windows for k in {0,3,5,10,20}; purge at least 28 days so adaptation/test sensing windows do not overlap. Compare global/no-adaptation, per-person intercept recalibration, last-layer fine-tuning regularized toward global weights, last-label persistence, and personal running-mean label. Report qualifying participant counts and participant-bootstrap learning curves. Label all such results `within-person, chronological; not comparable to unseen-participant generalization`.
 
 ## Historical context and limitations
 
-The old `src/ces_experiment.py`, exact 29-feature manifest, `results/`, and archive were not recoverable from the workspace or available root Git history. Earlier logged numbers may appear only as historical context in the final report, with an explicit statement that the runner was lost and the feature/protocol comparison is not exact. They must not appear in v3 result tables. Raw CES data remain read-only. This dataset has few minority-class participants, 32 Android participants, noisy self-report labels, one college-student population, and an effective sample size closer to participants than windows. The planned study is exploratory.
+The old `src/ces_experiment.py`, exact 29-feature manifest, `results/`, and archive were not recoverable from the workspace or available root Git history. Earlier logged numbers may appear only as historical context in the final report, with an explicit statement that the runner was lost and the feature/protocol comparison is not exact. They must not appear in v3 result tables. Raw CES data remain read-only. This dataset has few minority-class participants, changing OS values for 14 participants, noisy self-report labels, one college-student population, and an effective sample size closer to participants than windows. The planned study is exploratory.
 
 ## Phase gate
 
-Phase 0 audit and protocol assertions are recorded in `phase0_audit.json`, `raw_daily_v3_coverage.csv`, and `tests/test_no_leak.py`. The audit is descriptive only; no model or test fold has been run. Same-day sensing can exist in the source data and is explicitly excluded by the frozen window rule.
-
-
-Only Phase 0 (manifest, preregistration, data audit, leakage assertions) is authorized now. Do not run model/test-fold evaluations or begin Phase 1 until the user reviews and approves the Phase 0 summary.
+Phase 0 audit and protocol assertions are recorded in `phase0_audit.json`, `raw_daily_v3_coverage.csv`, and `tests/test_no_leak.py`. Phase 1 may implement causal feature/tensor construction and participant splitter code and run leak tests only. It may not train a model, select an outer-test fold, choose a domain, or report predictive performance. Same-day sensing can exist in the source data and is explicitly excluded by the frozen window rule.

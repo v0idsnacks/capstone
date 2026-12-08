@@ -1,0 +1,42 @@
+{
+  "status": "features built only; no model, split, or test fold",
+  "rows": 35348,
+  "participants": 218,
+  "cold_start_rows_baseline_lt14": 2004,
+  "cold_start_participants": 218,
+  "no_prior_history_rows": 41,
+  "no_prior_history_participants": 28,
+  "eligible_rows": 33325,
+  "eligible_participants": 217,
+  "median_history_days": 28.0,
+  "median_sensing_baseline_days": 436.0,
+  "block_shapes": {
+    "raw_daily_v3": [
+      35348,
+      88
+    ],
+    "deviation": [
+      35348,
+      616
+    ],
+    "deviation+missingness": [
+      35348,
+      792
+    ],
+    "static_baseline_only": [
+      35348,
+      176
+    ],
+    "missingness_only": [
+      35348,
+      176
+    ]
+  },
+  "block_feature_counts": {
+    "raw_daily_v3": 88,
+    "deviation": 616,
+    "deviation+missingness": 792,
+    "static_baseline_only": 176,
+    "missingness_only": 176
+  }
+}

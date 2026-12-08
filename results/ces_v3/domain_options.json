@@ -1,0 +1,49 @@
+{
+  "domain_selection": "pending project-owner approval; no domain chosen",
+  "dictionary_search": {
+    "files_scanned": [
+      "Demographics\\Data Dictionary.csv",
+      "EMA\\Data Dictionary (COVID EMA).csv",
+      "EMA\\Data Dictionary (general EMA).csv",
+      "Sensing\\Data Dictionary (Daily).csv",
+      "Sensing\\Data Dictionary (Hourly).csv"
+    ],
+    "explicit_cohort_term_wave_or_year_fields": [],
+    "result": "no explicit field found",
+    "readme_context": "Dataset README describes a four-year longitudinal study; this is study context, not a participant-level cohort/year variable in the data dictionary."
+  },
+  "fallback_os_domain_option": {
+    "field": "is_ios",
+    "definition": "CES Daily Data Dictionary defines is_ios as a Boolean: 1=iOS, 0=Android.",
+    "all_sensing_participants": {
+      "participants": 220,
+      "ios_only": 185,
+      "android_only": 21,
+      "mixed_ios_and_android": 14,
+      "ever_is_ios_0_android": 35,
+      "ever_is_ios_1_ios": 199
+    },
+    "participants_with_phq4_labels": {
+      "participants": 218,
+      "ios_only": 184,
+      "android_only": 20,
+      "mixed_ios_and_android": 14,
+      "ever_is_ios_0_android": 34,
+      "ever_is_ios_1_ios": 198
+    },
+    "first_observed_os": {
+      "all_sensing_participants": {
+        "participants": 220,
+        "iOS_first_observed": 188,
+        "Android_first_observed": 32
+      },
+      "participants_with_phq4_labels": {
+        "participants": 218,
+        "iOS_first_observed": 187,
+        "Android_first_observed": 31
+      },
+      "explanation": "The 188 iOS + 32 Android first-observed counts use all 220 sensing participants. Two have no PHQ-4 label, so the labeled cohort is 187 + 31 = 218. Mixed ever-platform counts overlap and must not be summed as unique participants."
+    },
+    "caveat": "The observed value changes within 14 participants, so a single participant-level OS domain requires a rule (exclude mixed, use a documented reference device, or another choice). No rule is selected here."
+  }
+}

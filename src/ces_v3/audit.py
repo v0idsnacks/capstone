@@ -38,10 +38,19 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
     ema["date"] = _dates(ema["day"])
     assert ema["phq4_score"].between(0, 12).loc[ema["phq4_score"].notna()].all()
 
-    # Feature coverage / participant variance uses sensing only, with no labels.
+    # Feature coverage uses the union of daily sensing and steps dates. There are
+    # valid step-only dates, so a left join would silently discard CES observations.
     feat = daily[["uid", "date"] + [n for n in feature_names if n in daily.columns]].copy()
     step_feature = next(r["name"] for r in feature_rows if r["source"].endswith("steps.csv"))
-    feat = feat.merge(steps[["uid", "date", step_feature]], on=["uid", "date"], how="left", validate="one_to_one")
+    feat = feat.merge(steps[["uid", "date", step_feature]], on=["uid", "date"], how="outer", validate="one_to_one")
+    feature_day_mask = feat[feature_names].notna().any(axis=1)
+    feature_days = {
+        uid: pd.DatetimeIndex(sorted(g.loc[feature_day_mask.loc[g.index], "date"].dropna().unique()))
+        for uid, g in feat.groupby("uid", sort=False)
+    }
+    sensing_keys = pd.MultiIndex.from_frame(daily[["uid", "day"]])
+    step_keys = pd.MultiIndex.from_frame(steps[["uid", "day"]])
+    steps_only_rows = int((~step_keys.isin(sensing_keys)).sum())
     audit_features = []
     for name in feature_names:
         x = pd.to_numeric(feat[name], errors="coerce")
@@ -101,11 +110,14 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
         window_dates = available[left:right]
         baseline_dates = available[:baseline_end_i]
         assert_window_dates(t, window_dates, baseline_dates)
+        available_features = feature_days.get(row.uid, pd.DatetimeIndex([]))
+        feature_left = available_features.searchsorted(lo, side="left")
+        feature_right = available_features.searchsorted(t, side="left")
         same_day_sensing_available += int(t in available)
         future_sensing_days_available += int(len(available) - available.searchsorted(t, side="right"))
         valid_prior_days.append(right - left)
         baseline_days_n.append(baseline_end_i)
-        window_audit_rows.append((row.uid, float(row.phq4_score), right - left, baseline_end_i))
+        window_audit_rows.append((row.uid, float(row.phq4_score), right - left, baseline_end_i, feature_right - feature_left))
         if baseline_end_i < 14:
             cold_start += 1
         os = "iOS" if participant_meta.get(row.uid) == 1 else "Android" if participant_meta.get(row.uid) == 0 else "unknown"
@@ -120,9 +132,10 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
             lag_total.extend(zip(prev[eligible].tolist(), group.loc[eligible, "phq4_score"].tolist()))
             lag_same_date.extend((group.loc[eligible, "class4"].to_numpy() == group["class4"].shift().loc[eligible].to_numpy()).tolist())
     lag_corr = float(pd.Series([a for a, _ in lag_total]).corr(pd.Series([b for _, b in lag_total]))) if len(lag_total) > 1 else None
-    window_audit = pd.DataFrame(window_audit_rows, columns=["uid", "phq4_score", "prior_days", "baseline_days"])
+    window_audit = pd.DataFrame(window_audit_rows, columns=["uid", "phq4_score", "prior_days", "baseline_days", "prior_feature_days"])
     window_audit["ge3"] = window_audit["phq4_score"].ge(3)
-    window_audit["no_prior_history"] = window_audit["prior_days"].eq(0)
+    window_audit["no_prior_sensing_history"] = window_audit["prior_days"].eq(0)
+    window_audit["no_prior_history"] = window_audit["prior_feature_days"].eq(0)
     window_audit["cold_start"] = window_audit["baseline_days"].lt(14)
     window_audit["cold_start_with_history"] = window_audit["cold_start"] & ~window_audit["no_prior_history"]
     window_audit["feature_eligible"] = ~window_audit["cold_start"] & ~window_audit["no_prior_history"]
@@ -165,16 +178,18 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
         "source_general_ema_rows": {"rows": int(len(ema)), "participants": int(ema["uid"].nunique())},
         "rows_without_phq4_score": {"rows": int(missing_label_rows.sum()), "participants": int(ema.loc[missing_label_rows, "uid"].nunique())},
         "phq4_labeled_survey_rows": {"rows": int(len(labels)), "participants": int(labels["uid"].nunique())},
-        "no_prior_28_day_sensing_rows": row_group(window_audit["no_prior_history"]),
-        "rows_with_at_least_one_prior_28_day_sensing_day": row_group(~window_audit["no_prior_history"]),
+        "no_prior_28_day_sensing_rows_legacy_feature_source": row_group(window_audit["no_prior_sensing_history"]),
+        "rows_with_at_least_one_prior_28_day_sensing_day_legacy_feature_source": row_group(~window_audit["no_prior_sensing_history"]),
+        "no_prior_28_day_observed_feature_rows_v3_sensing_plus_steps": row_group(window_audit["no_prior_history"]),
+        "step_only_daily_rows_preserved_by_v3_outer_join": steps_only_rows,
         "cold_start_lt14_baseline_days_all_rows": row_group(window_audit["cold_start"]),
         "cold_start_lt14_baseline_days_with_prior_history": row_group(window_audit["cold_start_with_history"]),
         "feature_eligible_rows_prior_history_and_at_least14_baseline_days": row_group(window_audit["feature_eligible"]),
         "baseline_ge14_but_no_prior_history_rows": row_group((~window_audit["cold_start"]) & window_audit["no_prior_history"]),
         "earlier_logged_windows": 35291,
         "difference_from_current_phq4_rows": int(len(labels) - 35291),
-        "difference_observed_as_no_prior_28_day_sensing_rows": int(window_audit["no_prior_history"].sum()),
-        "legacy_reason_status": "The 57-row difference exactly matches current PHQ-4 rows with zero sensing days in [t-28,t-1]. The old runner is unavailable, so this is an arithmetic/data audit match, not verified old-code behavior.",
+        "difference_observed_as_no_prior_28_day_sensing_rows": int(window_audit["no_prior_sensing_history"].sum()),
+        "legacy_reason_status": "The 57-row difference exactly matches current PHQ-4 rows with zero sensing.csv days in [t-28,t-1]. The old runner is unavailable, so this is an arithmetic/data audit match, not verified old-code behavior. V3 preserves step-only dates by outer-joining steps.csv; these can supply prior history for some of those rows.",
     }
     output = {
         "audit_status": "complete; descriptive only; no model or test fold run",
@@ -204,7 +219,7 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
         "lag1_four_class_agreement": float(np.mean(lag_same_date)) if lag_same_date else None,
         "lag1_binary_survey_agreement": {"ge3": float(np.mean(lag_ge3)) if lag_ge3 else None, "ge6": float(np.mean(lag_ge6)) if lag_ge6 else None, "consecutive_pairs": int(len(lag_ge3))},
         "feature_audit": audit_features,
-        "notes": ["Outcome counts are descriptive; they did not determine the feature list.", "Coverage statistics are for audit only, not feature filtering.", "Survey rows are not yet converted to modeling windows and no model/test split was made."],
+        "notes": ["Outcome counts are descriptive; they did not determine the feature list.", "Coverage statistics are for audit only, not feature filtering.", "Feature coverage and v3 history use the union of sensing.csv and steps.csv daily rows; window-level cold-start days count sensing.csv rows for continuity with the frozen Phase 0 audit.", "No model or split was run."],
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "phase0_audit.json").write_text(json.dumps(output, indent=2, allow_nan=False), encoding="utf-8")
