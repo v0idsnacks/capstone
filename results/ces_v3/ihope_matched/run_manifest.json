@@ -1,0 +1,29 @@
+{
+  "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
+  "input": "research\\prior_work\\I-HOPE\\repo\\Prediction\\Data\\df2.csv",
+  "input_sha256": "84a377a2d7695b005ebc6ce48164f19c12a9dc2cae562b915daa23bd1e4bdb00",
+  "input_rows": 35116,
+  "input_uids": 215,
+  "eligible_uids": 121,
+  "eligible_rows": 26867,
+  "settings": {
+    "features": [
+      "phone_score",
+      "sleep_score",
+      "leisure_score",
+      "social_score",
+      "me_score"
+    ],
+    "target": "phq4_category",
+    "folds": 10,
+    "fold_shuffle_seed": 42,
+    "min_rows": 160,
+    "epochs": 50,
+    "batch_size": 8,
+    "adam_lr": 0.01,
+    "adam_epsilon": 1e-07,
+    "torch_initialization_seed": "sha256(uid, fold, 42); implementation seed, not set in notebook",
+    "implementation": "Python 3.14.10, NumPy 2.5.5, PyTorch 2.15.0+cpu"
+  },
+  "upstream_rf": "Precomputed score CSV used. numpy_rf_importances is supplied but cannot regenerate absent 35-feature raw source; not bit-identical to sklearn."
+}
