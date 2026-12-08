@@ -234,6 +234,8 @@ def process_student(uid: str, X: np.ndarray, y: np.ndarray, digest: str, path: P
     if path.exists():
         cached = json.loads(path.read_text(encoding="utf-8"))
         if cached.get("input_sha256") == digest and cached.get("uid") == uid:
+            cached.setdefault("table_label", TABLE_LABEL)
+            path.write_text(json.dumps(cached, separators=(",", ":")), encoding="utf-8")
             return cached
     if len(y) < MIN_ROWS:
         raise ValueError("process_student called for filtered student")
@@ -244,6 +246,7 @@ def process_student(uid: str, X: np.ndarray, y: np.ndarray, digest: str, path: P
     all_pred = np.concatenate([np.asarray(f["y_pred"], dtype=int) for f in folds])
     pooled_cm = confusion(all_true, all_pred)
     out = {
+        "table_label": TABLE_LABEL,
         "uid": uid,
         "input_sha256": digest,
         "n_rows": int(len(y)),
@@ -283,7 +286,7 @@ def main() -> None:
     for i, (uid, X, y) in enumerate(eligible, 1):
         result = process_student(uid, X, y, digest, STUDENTS / f"{uid}.json")
         m = result["metrics_all_folds"]
-        summaries.append({"uid": uid, "n_rows": len(y), **{k: m[k] for k in (
+        summaries.append({"table_label": TABLE_LABEL, "uid": uid, "n_rows": len(y), **{k: m[k] for k in (
             "accuracy", "majority_class_accuracy", "balanced_accuracy", "macro_f1",
             "per_class_recall", "class_counts")},
             "notebook_best_fold_accuracy": result["notebook_best_fold_accuracy"]})

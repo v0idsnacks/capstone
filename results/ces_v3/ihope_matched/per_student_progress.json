@@ -1,5 +1,6 @@
 [
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "0107c61e54459068bb83f6be2058d65d",
     "n_rows": 190,
     "accuracy": 0.7157894736842105,
@@ -21,6 +22,7 @@
     "notebook_best_fold_accuracy": 0.8421052694320679
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "03a0ce5623bfeb8aa3113605f7682215",
     "n_rows": 180,
     "accuracy": 0.7222222222222222,
@@ -42,6 +44,7 @@
     "notebook_best_fold_accuracy": 0.9444444179534912
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "0947cdc8e87a0a45a012aa387ccedbcd",
     "n_rows": 186,
     "accuracy": 0.6881720430107527,
@@ -63,6 +66,7 @@
     "notebook_best_fold_accuracy": 0.8421052694320679
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "0ab7acb36e6c710a7733c1c24e566bb3",
     "n_rows": 180,
     "accuracy": 0.8666666666666667,
@@ -84,6 +88,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "0ba15aa0582c5e825710d42fe3eb231d",
     "n_rows": 205,
     "accuracy": 0.7073170731707317,
@@ -105,6 +110,7 @@
     "notebook_best_fold_accuracy": 0.8500000238418579
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "0f727c1018c74fbb7142e8c7a77840d6",
     "n_rows": 210,
     "accuracy": 0.8047619047619048,
@@ -126,6 +132,7 @@
     "notebook_best_fold_accuracy": 0.9523809552192688
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "107c06248d28377b345ae06e5bda10c1",
     "n_rows": 197,
     "accuracy": 0.6852791878172588,
@@ -147,6 +154,7 @@
     "notebook_best_fold_accuracy": 0.800000011920929
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "12f90c19f2c2b74ec542b62e74e7cad1",
     "n_rows": 177,
     "accuracy": 0.6440677966101694,
@@ -168,6 +176,7 @@
     "notebook_best_fold_accuracy": 0.7777777910232544
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "1618e7f7049efc1a0fbe48af6fda8e57",
     "n_rows": 167,
     "accuracy": 0.5508982035928144,
@@ -189,6 +198,7 @@
     "notebook_best_fold_accuracy": 0.6470588445663452
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "169d3212668c4eed434dafd32e33c946",
     "n_rows": 319,
     "accuracy": 0.9373040752351097,
@@ -210,6 +220,7 @@
     "notebook_best_fold_accuracy": 0.96875
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "17fb1517cc9d7e416782bffb8edd9070",
     "n_rows": 246,
     "accuracy": 0.7276422764227642,
@@ -231,6 +242,7 @@
     "notebook_best_fold_accuracy": 0.8399999737739563
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "1d0fa4dfa0545bedeaa6045c70b6d19c",
     "n_rows": 160,
     "accuracy": 0.675,
@@ -252,6 +264,7 @@
     "notebook_best_fold_accuracy": 0.875
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "1d2263527eed2a54e88d340fb8e55308",
     "n_rows": 380,
     "accuracy": 0.6815789473684211,
@@ -273,6 +286,7 @@
     "notebook_best_fold_accuracy": 0.7894737124443054
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "1df93e607e693903c6fce6054a0a67c5",
     "n_rows": 190,
     "accuracy": 0.7894736842105263,
@@ -294,6 +308,7 @@
     "notebook_best_fold_accuracy": 0.8947368264198303
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "1ff6d7f34acb354430e7323a35ff7703",
     "n_rows": 200,
     "accuracy": 0.755,
@@ -315,6 +330,7 @@
     "notebook_best_fold_accuracy": 0.8500000238418579
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "20b8c420e5a7abcb07f11aab23e42923",
     "n_rows": 191,
     "accuracy": 0.9842931937172775,
@@ -336,6 +352,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "212521733ea8eeff63d997dc0213c692",
     "n_rows": 183,
     "accuracy": 0.825136612021858,
@@ -357,6 +374,7 @@
     "notebook_best_fold_accuracy": 0.9444444179534912
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "23d00aa2ae3eb2c224734960f2391885",
     "n_rows": 200,
     "accuracy": 0.93,
@@ -378,6 +396,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "284784fd7319c4e33b0bf1dc90c1a610",
     "n_rows": 176,
     "accuracy": 0.8636363636363636,
@@ -399,6 +418,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "2b3d267f18830c3c257b382edabef246",
     "n_rows": 294,
     "accuracy": 0.7891156462585034,
@@ -420,6 +440,7 @@
     "notebook_best_fold_accuracy": 0.8999999761581421
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "2cc3f6274987ee627ab9be37181536eb",
     "n_rows": 181,
     "accuracy": 0.585635359116022,
@@ -441,6 +462,7 @@
     "notebook_best_fold_accuracy": 0.6842105388641357
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "2d06da49889845dc3af964bafb630b0a",
     "n_rows": 170,
     "accuracy": 0.6941176470588235,
@@ -462,6 +484,7 @@
     "notebook_best_fold_accuracy": 0.8235294222831726
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "2de8db6af975b72ac70440ede29e1cfb",
     "n_rows": 198,
     "accuracy": 0.8585858585858586,
@@ -483,6 +506,7 @@
     "notebook_best_fold_accuracy": 0.949999988079071
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "2f706716305bceab3969e0f457da16b4",
     "n_rows": 213,
     "accuracy": 0.6384976525821596,
@@ -504,6 +528,7 @@
     "notebook_best_fold_accuracy": 0.7142857313156128
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "30b497738f121ad199afb509889f6cfe",
     "n_rows": 166,
     "accuracy": 0.8313253012048193,
@@ -525,6 +550,7 @@
     "notebook_best_fold_accuracy": 0.9411764740943909
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "3569e2f520db9014b4acc4227a6421c1",
     "n_rows": 275,
     "accuracy": 0.7890909090909091,
@@ -546,6 +572,7 @@
     "notebook_best_fold_accuracy": 0.9259259104728699
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "35cf1abf179310dc33907d953f590366",
     "n_rows": 374,
     "accuracy": 0.9919786096256684,
@@ -567,6 +594,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "3bb377ba0acb7d8916010184df36aa57",
     "n_rows": 206,
     "accuracy": 0.9854368932038835,
@@ -588,6 +616,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "3dad5f11680b432159b65838119ab87e",
     "n_rows": 205,
     "accuracy": 0.6097560975609756,
@@ -609,6 +638,7 @@
     "notebook_best_fold_accuracy": 0.75
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "422875809be551a4ec179466aa8300ba",
     "n_rows": 271,
     "accuracy": 0.9704797047970479,
@@ -630,6 +660,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "45555d3305e255895b11695c179a98cd",
     "n_rows": 168,
     "accuracy": 0.6904761904761905,
@@ -651,6 +682,7 @@
     "notebook_best_fold_accuracy": 0.7647058963775635
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "46562035189535f838d640973dbb222e",
     "n_rows": 275,
     "accuracy": 1.0,
@@ -672,6 +704,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "46b53cdf4d639d54e894d92b6dff817f",
     "n_rows": 350,
     "accuracy": 0.9971428571428571,
@@ -693,6 +726,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "4eeb9f06b3ff630aa8f81fd23e1dfe7b",
     "n_rows": 184,
     "accuracy": 0.9945652173913043,
@@ -714,6 +748,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "51ac1dd0849798d75614176ebff633be",
     "n_rows": 180,
     "accuracy": 0.7166666666666667,
@@ -735,6 +770,7 @@
     "notebook_best_fold_accuracy": 0.8333333134651184
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "557b44c8daf2ddb5d02313f20f2505b9",
     "n_rows": 184,
     "accuracy": 0.7717391304347826,
@@ -756,6 +792,7 @@
     "notebook_best_fold_accuracy": 0.8888888955116272
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "5580eba4ad4d1266854f3fec95266bd2",
     "n_rows": 212,
     "accuracy": 0.6650943396226415,
@@ -777,6 +814,7 @@
     "notebook_best_fold_accuracy": 0.8571428656578064
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "58863d024fc04ff1c3082e2c81e14cf2",
     "n_rows": 166,
     "accuracy": 1.0,
@@ -798,6 +836,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "5c446b55e04c641913c09fd39d01d32b",
     "n_rows": 239,
     "accuracy": 0.702928870292887,
@@ -819,6 +858,7 @@
     "notebook_best_fold_accuracy": 0.7916666865348816
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "5e1d4d2718012c036ea65bfe3c80c0e7",
     "n_rows": 184,
     "accuracy": 0.7608695652173914,
@@ -840,6 +880,7 @@
     "notebook_best_fold_accuracy": 0.9444444179534912
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "5fa34bfca33d0ced12ea991006fbc934",
     "n_rows": 199,
     "accuracy": 0.9798994974874372,
@@ -861,6 +902,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "600713d94c8ebe9f12f7d12c6479a131",
     "n_rows": 278,
     "accuracy": 0.8057553956834532,
@@ -882,6 +924,7 @@
     "notebook_best_fold_accuracy": 0.9285714030265808
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "62e43e3420646eaa7ecb44636abda31a",
     "n_rows": 241,
     "accuracy": 0.5062240663900415,
@@ -903,6 +946,7 @@
     "notebook_best_fold_accuracy": 0.7083333134651184
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "63e8142ef2fdd89aec0630ce6070831d",
     "n_rows": 169,
     "accuracy": 0.6035502958579881,
@@ -924,6 +968,7 @@
     "notebook_best_fold_accuracy": 0.7058823704719543
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "64f2d26b3835e5fa744c35f1709e9c39",
     "n_rows": 173,
     "accuracy": 0.8208092485549133,
@@ -945,6 +990,7 @@
     "notebook_best_fold_accuracy": 0.8888888955116272
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "6683f5d8f1730b0fce6c1fd8b46ab76f",
     "n_rows": 208,
     "accuracy": 0.7596153846153846,
@@ -966,6 +1012,7 @@
     "notebook_best_fold_accuracy": 0.9523809552192688
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "6b22ac2851e90cebdb6bcc50288e031c",
     "n_rows": 323,
     "accuracy": 0.9752321981424149,
@@ -987,6 +1034,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "6c4cf48742a55153dd574133a73a6932",
     "n_rows": 279,
     "accuracy": 0.5304659498207885,
@@ -1008,6 +1056,7 @@
     "notebook_best_fold_accuracy": 0.6428571343421936
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "6ed487d275984c8c141d40ad10664f46",
     "n_rows": 239,
     "accuracy": 0.9539748953974896,
@@ -1029,6 +1078,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "713a6a94988cc13bf0bb50ad0cb0a015",
     "n_rows": 175,
     "accuracy": 0.6742857142857143,
@@ -1050,6 +1100,7 @@
     "notebook_best_fold_accuracy": 0.8333333134651184
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "73e13f8273906f7f43a077f95ec48e7d",
     "n_rows": 387,
     "accuracy": 0.7881136950904393,
@@ -1071,6 +1122,7 @@
     "notebook_best_fold_accuracy": 0.8461538553237915
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "791c580346256bca5c697d19170a50b5",
     "n_rows": 239,
     "accuracy": 0.9581589958158996,
@@ -1092,6 +1144,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "79d8490ab94fc7cd6530b1f22593d708",
     "n_rows": 215,
     "accuracy": 0.7441860465116279,
@@ -1113,6 +1166,7 @@
     "notebook_best_fold_accuracy": 0.9545454382896423
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "7a5f7cc91bafe10c9708342bb197ea58",
     "n_rows": 171,
     "accuracy": 0.6842105263157895,
@@ -1134,6 +1188,7 @@
     "notebook_best_fold_accuracy": 0.8235294222831726
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "7d2c632a05bbb03ca97555d61be83c41",
     "n_rows": 383,
     "accuracy": 0.7467362924281984,
@@ -1155,6 +1210,7 @@
     "notebook_best_fold_accuracy": 0.8157894611358643
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "7dcfc929e033d32b768ff4b51bd6a748",
     "n_rows": 173,
     "accuracy": 0.5375722543352601,
@@ -1176,6 +1232,7 @@
     "notebook_best_fold_accuracy": 0.7058823704719543
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "7e22b6d9cb821d7004409da02d95cb64",
     "n_rows": 188,
     "accuracy": 0.925531914893617,
@@ -1197,6 +1254,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "800994037be85bdfd6b3e43be70d02b3",
     "n_rows": 211,
     "accuracy": 0.7203791469194313,
@@ -1218,6 +1276,7 @@
     "notebook_best_fold_accuracy": 0.8571428656578064
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "8391d8b451084771d0affcc26e34d773",
     "n_rows": 217,
     "accuracy": 0.7235023041474654,
@@ -1239,6 +1298,7 @@
     "notebook_best_fold_accuracy": 0.8636363744735718
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "83a37a7ffd416a2e0a863c86166a97c8",
     "n_rows": 175,
     "accuracy": 0.88,
@@ -1260,6 +1320,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "83e4705b8ead02d2659f4d4241183e17",
     "n_rows": 263,
     "accuracy": 0.5627376425855514,
@@ -1281,6 +1342,7 @@
     "notebook_best_fold_accuracy": 0.692307710647583
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "84120765740b5395aa49a2feb12fbb43",
     "n_rows": 200,
     "accuracy": 0.71,
@@ -1302,6 +1364,7 @@
     "notebook_best_fold_accuracy": 0.8500000238418579
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "862f10a8c357e957a59d122077b3a5ad",
     "n_rows": 438,
     "accuracy": 0.8858447488584474,
@@ -1323,6 +1386,7 @@
     "notebook_best_fold_accuracy": 0.9545454382896423
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "86a13f6d0bb7070ca042d60b2a582c4c",
     "n_rows": 231,
     "accuracy": 0.8787878787878788,
@@ -1344,6 +1408,7 @@
     "notebook_best_fold_accuracy": 0.95652174949646
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "8730e74690f38a87355bf45b00fc220e",
     "n_rows": 197,
     "accuracy": 0.5380710659898477,
@@ -1365,6 +1430,7 @@
     "notebook_best_fold_accuracy": 0.6499999761581421
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "87d88cba80cd67d705f61405fbe40da9",
     "n_rows": 250,
     "accuracy": 0.736,
@@ -1386,6 +1452,7 @@
     "notebook_best_fold_accuracy": 0.8399999737739563
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "8c0c301d93ca93cae5c090caf21816ec",
     "n_rows": 241,
     "accuracy": 0.7676348547717843,
@@ -1407,6 +1474,7 @@
     "notebook_best_fold_accuracy": 0.9166666865348816
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "8c644d8cbd193c5575bb826a8abaa245",
     "n_rows": 166,
     "accuracy": 0.6626506024096386,
@@ -1428,6 +1496,7 @@
     "notebook_best_fold_accuracy": 0.7647058963775635
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "8c8ee0b0491acee56e6346c2af5c6cf4",
     "n_rows": 186,
     "accuracy": 0.5913978494623656,
@@ -1449,6 +1518,7 @@
     "notebook_best_fold_accuracy": 0.7368420958518982
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "8ccf6026d9114437e881d73faa34ea51",
     "n_rows": 197,
     "accuracy": 0.6548223350253807,
@@ -1470,6 +1540,7 @@
     "notebook_best_fold_accuracy": 0.8500000238418579
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "920e275acd8721dad396513f4d7c99ea",
     "n_rows": 248,
     "accuracy": 0.7137096774193549,
@@ -1491,6 +1562,7 @@
     "notebook_best_fold_accuracy": 0.8399999737739563
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "964412e1937376da4b5a70412a600bc9",
     "n_rows": 196,
     "accuracy": 0.8010204081632653,
@@ -1512,6 +1584,7 @@
     "notebook_best_fold_accuracy": 0.8999999761581421
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "96cf40f9d3b2d69466161000cd69ae5c",
     "n_rows": 161,
     "accuracy": 0.7763975155279503,
@@ -1533,6 +1606,7 @@
     "notebook_best_fold_accuracy": 0.9375
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "97487f1632fbab90426f6760a0fe94ea",
     "n_rows": 164,
     "accuracy": 0.6951219512195121,
@@ -1554,6 +1628,7 @@
     "notebook_best_fold_accuracy": 0.875
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "993b20b5d910d05b5d79e0de71386a49",
     "n_rows": 211,
     "accuracy": 0.8862559241706162,
@@ -1575,6 +1650,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "a23be0935798553a76b4e74cfc1740f1",
     "n_rows": 260,
     "accuracy": 0.8923076923076924,
@@ -1596,6 +1672,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "a2949761d01e0f82cdbcc71231431959",
     "n_rows": 191,
     "accuracy": 0.6282722513089005,
@@ -1617,6 +1694,7 @@
     "notebook_best_fold_accuracy": 0.7368420958518982
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "a4fcfc9e92d6861285d6c5979d2fd54b",
     "n_rows": 184,
     "accuracy": 0.7065217391304348,
@@ -1638,6 +1716,7 @@
     "notebook_best_fold_accuracy": 0.8421052694320679
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "a7cb6ba9ef6b3878a4284b0d63afecd7",
     "n_rows": 315,
     "accuracy": 0.7206349206349206,
@@ -1659,6 +1738,7 @@
     "notebook_best_fold_accuracy": 0.8387096524238586
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "aa77ecb82c267ad01e9899413f072025",
     "n_rows": 219,
     "accuracy": 0.9497716894977168,
@@ -1680,6 +1760,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "ac23ab17a31d1abeea72e408ac5871c1",
     "n_rows": 187,
     "accuracy": 0.6844919786096256,
@@ -1701,6 +1782,7 @@
     "notebook_best_fold_accuracy": 0.7777777910232544
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "ac70fe1f8115ac361f2023269c011c3e",
     "n_rows": 234,
     "accuracy": 0.6025641025641025,
@@ -1722,6 +1804,7 @@
     "notebook_best_fold_accuracy": 0.782608687877655
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "aeeb186fafcc356f44cae870555f4a0d",
     "n_rows": 441,
     "accuracy": 1.0,
@@ -1743,6 +1826,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "b1fed5ab5fbd8a1b2fd93b925849a11c",
     "n_rows": 204,
     "accuracy": 0.9411764705882353,
@@ -1764,6 +1848,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "b3db52ffec3adfc49eb061af2f2f2846",
     "n_rows": 180,
     "accuracy": 0.5722222222222222,
@@ -1785,6 +1870,7 @@
     "notebook_best_fold_accuracy": 0.7777777910232544
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "b5dea997cb5e8f17d428c5047a9a1c08",
     "n_rows": 170,
     "accuracy": 0.9470588235294117,
@@ -1806,6 +1892,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "b855dfddb71e240c1990b539533cd1f6",
     "n_rows": 182,
     "accuracy": 0.8626373626373627,
@@ -1827,6 +1914,7 @@
     "notebook_best_fold_accuracy": 0.9473684430122375
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "bc3ae668f5930dcab54b63a9cfd0896d",
     "n_rows": 173,
     "accuracy": 0.5838150289017341,
@@ -1848,6 +1936,7 @@
     "notebook_best_fold_accuracy": 0.7777777910232544
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "bd6de07de02a8c2e98018a1c7daecc87",
     "n_rows": 348,
     "accuracy": 0.8074712643678161,
@@ -1869,6 +1958,7 @@
     "notebook_best_fold_accuracy": 0.9142857193946838
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "bdefb86f43d463ae4475291ec837f7d7",
     "n_rows": 190,
     "accuracy": 0.6684210526315789,
@@ -1890,6 +1980,7 @@
     "notebook_best_fold_accuracy": 0.7894737124443054
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "c0fec81b63a711ebc1c29a5df6e21b07",
     "n_rows": 220,
     "accuracy": 0.9136363636363637,
@@ -1911,6 +2002,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "c21283c11daebb61004b688f04c27715",
     "n_rows": 193,
     "accuracy": 0.9844559585492227,
@@ -1932,6 +2024,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "c31fd374e5d8227a31bf8f06f0402b96",
     "n_rows": 165,
     "accuracy": 0.9939393939393939,
@@ -1953,6 +2046,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "c37f9221f44e9ca35a49180dc05a7587",
     "n_rows": 416,
     "accuracy": 0.8581730769230769,
@@ -1974,6 +2068,7 @@
     "notebook_best_fold_accuracy": 0.9512194991111755
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "c703d4732f997328085fad609ecd6656",
     "n_rows": 206,
     "accuracy": 0.970873786407767,
@@ -1995,6 +2090,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "d038cb570b5de5840c0677e72d2ba198",
     "n_rows": 188,
     "accuracy": 0.574468085106383,
@@ -2016,6 +2112,7 @@
     "notebook_best_fold_accuracy": 0.7368420958518982
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "d060bfe5da35b9cbd05e3dc33e167092",
     "n_rows": 180,
     "accuracy": 0.6833333333333333,
@@ -2037,6 +2134,7 @@
     "notebook_best_fold_accuracy": 0.7777777910232544
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "d1075cae00d6198eb840ad42a2df742c",
     "n_rows": 251,
     "accuracy": 0.5537848605577689,
@@ -2058,6 +2156,7 @@
     "notebook_best_fold_accuracy": 0.6800000071525574
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "d1cd5ab675681cd980ee4dd212d8c53c",
     "n_rows": 187,
     "accuracy": 0.7486631016042781,
@@ -2079,6 +2178,7 @@
     "notebook_best_fold_accuracy": 0.8947368264198303
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "d2c8a48736cfe925440115558db860ee",
     "n_rows": 220,
     "accuracy": 0.7363636363636363,
@@ -2100,6 +2200,7 @@
     "notebook_best_fold_accuracy": 0.8181818127632141
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "d86f28a1830ecec98f00cd0fddf8b1ef",
     "n_rows": 243,
     "accuracy": 0.7983539094650206,
@@ -2121,6 +2222,7 @@
     "notebook_best_fold_accuracy": 0.9166666865348816
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "dfba04a156c13a94753a56bbbdd58969",
     "n_rows": 214,
     "accuracy": 0.9439252336448598,
@@ -2142,6 +2244,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "e06024d216d36ef2d7cddc8a67cf77a7",
     "n_rows": 217,
     "accuracy": 0.5852534562211982,
@@ -2163,6 +2266,7 @@
     "notebook_best_fold_accuracy": 0.7272727489471436
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "e1b0f11a76278ee3f33e48e2d81b50d0",
     "n_rows": 202,
     "accuracy": 0.9405940594059405,
@@ -2184,6 +2288,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "e3d27e46b8e06963920efb69f95df6fc",
     "n_rows": 214,
     "accuracy": 0.8177570093457944,
@@ -2205,6 +2310,7 @@
     "notebook_best_fold_accuracy": 0.8636363744735718
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "e535002d3f0d00b98ff8a34754d6472b",
     "n_rows": 191,
     "accuracy": 0.7225130890052356,
@@ -2226,6 +2332,7 @@
     "notebook_best_fold_accuracy": 0.8421052694320679
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "e60e86c5e68c34e34f69aa9257eb977b",
     "n_rows": 160,
     "accuracy": 0.975,
@@ -2247,6 +2354,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "e8811b53add5bfb32640af600ba33399",
     "n_rows": 188,
     "accuracy": 0.7819148936170213,
@@ -2268,6 +2376,7 @@
     "notebook_best_fold_accuracy": 0.9473684430122375
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "e946e1f85b5de2dba4edcf1aebbfdc0a",
     "n_rows": 185,
     "accuracy": 0.5945945945945946,
@@ -2289,6 +2398,7 @@
     "notebook_best_fold_accuracy": 0.8421052694320679
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "eb5b94ef4672c2971d18f0d95d51f892",
     "n_rows": 204,
     "accuracy": 0.8529411764705882,
@@ -2310,6 +2420,7 @@
     "notebook_best_fold_accuracy": 0.9523809552192688
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "f0db9e3e8b9b5080e5752383cceb34f6",
     "n_rows": 205,
     "accuracy": 0.6829268292682927,
@@ -2331,6 +2442,7 @@
     "notebook_best_fold_accuracy": 0.800000011920929
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "f17129feb37d5dcec17728f50d7beb95",
     "n_rows": 193,
     "accuracy": 0.7616580310880829,
@@ -2352,6 +2464,7 @@
     "notebook_best_fold_accuracy": 0.8947368264198303
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "f3e1995993cccfe83056a8deb2e315ff",
     "n_rows": 172,
     "accuracy": 0.5232558139534884,
@@ -2373,6 +2486,7 @@
     "notebook_best_fold_accuracy": 0.6111111044883728
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "f40ed30e72159a5c839a43fe97e0c905",
     "n_rows": 310,
     "accuracy": 0.8806451612903226,
@@ -2394,6 +2508,7 @@
     "notebook_best_fold_accuracy": 0.9677419066429138
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "f4d488e3c8096842b645280d8f01ae43",
     "n_rows": 244,
     "accuracy": 0.8073770491803278,
@@ -2415,6 +2530,7 @@
     "notebook_best_fold_accuracy": 0.875
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "f5529fbae87a8d170937d3e39d5a63cc",
     "n_rows": 165,
     "accuracy": 0.7151515151515152,
@@ -2436,6 +2552,7 @@
     "notebook_best_fold_accuracy": 0.875
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "f663e0d08f34a40d5930a3298bc8e98e",
     "n_rows": 170,
     "accuracy": 0.7941176470588235,
@@ -2457,6 +2574,7 @@
     "notebook_best_fold_accuracy": 0.9411764740943909
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "fc26652471ae91bdbbc11a8be89c362c",
     "n_rows": 309,
     "accuracy": 0.5663430420711975,
@@ -2478,6 +2596,7 @@
     "notebook_best_fold_accuracy": 0.6129032373428345
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "fc73375dda5e5460f7088c78654a945e",
     "n_rows": 246,
     "accuracy": 0.9105691056910569,
@@ -2499,6 +2618,7 @@
     "notebook_best_fold_accuracy": 0.9599999785423279
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "fe8ddda4ae8c71f7054ca024b82f5c98",
     "n_rows": 169,
     "accuracy": 0.7396449704142012,
@@ -2520,6 +2640,7 @@
     "notebook_best_fold_accuracy": 1.0
   },
   {
+    "table_label": "I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.",
     "uid": "ffc4b142e017c162ed4db7b05414fc4b",
     "n_rows": 338,
     "accuracy": 0.9704142011834319,
