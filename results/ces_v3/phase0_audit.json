@@ -132,7 +132,47 @@
     "earlier_logged_windows": 35291,
     "difference_from_current_phq4_rows": 57,
     "difference_observed_as_no_prior_28_day_sensing_rows": 57,
-    "legacy_reason_status": "The 57-row difference exactly matches current PHQ-4 rows with zero sensing.csv days in [t-28,t-1]. The old runner is unavailable, so this is an arithmetic/data audit match, not verified old-code behavior. V3 preserves step-only dates by outer-joining steps.csv; these can supply prior history for some of those rows."
+    "legacy_reason_status": "The 57-row difference exactly matches current PHQ-4 rows with zero sensing.csv days in [t-28,t-1]. The old runner is unavailable, so this is an arithmetic/data audit match, not verified old-code behavior. V3 preserves step-only dates by outer-joining steps.csv; these can supply prior history for some of those rows.",
+    "exclusive_exclusion_table": {
+      "eligible": {
+        "rows": 33325,
+        "participants": 217,
+        "positive_ge3_rows": 12658,
+        "positive_rate_ge3": 0.3798349587396849
+      },
+      "cold_start": {
+        "rows": 2004,
+        "participants": 218,
+        "positive_ge3_rows": 656,
+        "positive_rate_ge3": 0.3273453093812375
+      },
+      "no_observed_history": {
+        "rows": 19,
+        "participants": 15,
+        "positive_ge3_rows": 8,
+        "positive_rate_ge3": 0.42105263157894735
+      },
+      "other": {
+        "rows": 0,
+        "participants": 0,
+        "positive_ge3_rows": 0,
+        "positive_rate_ge3": null
+      }
+    },
+    "exclusive_total_rows": 35348,
+    "overlapping_reason_no_sensing_prior_28_days": {
+      "rows": 57,
+      "participants": 37,
+      "positive_ge3_rows": 24,
+      "positive_rate_ge3": 0.42105263157894735
+    },
+    "overlap_breakdown_no_sensing_by_exclusive_bucket": {
+      "eligible": 16,
+      "cold_start": 22,
+      "no_observed_history": 19,
+      "other": 0
+    },
+    "valid_day_definition": "For the 14-day cold-start gate, a valid day is a participant/date row in sensing.csv at or before t-29; step-only dates from steps.csv are excluded from this broad continuity count. Step-only dates remain available for the step feature and its feature-specific baseline support."
   },
   "phq4_label_icc1_1": {
     "estimate": 0.4878694883087653,
@@ -893,51 +933,5 @@
     "Coverage statistics are for audit only, not feature filtering.",
     "Feature coverage and v3 history use the union of sensing.csv and steps.csv daily rows; window-level cold-start days count sensing.csv rows for continuity with the frozen Phase 0 audit.",
     "No model or split was run."
-  ],
-  "participant_os_counts": {
-    "field": "is_ios",
-    "definition": "CES Daily Data Dictionary defines is_ios as a Boolean: 1=iOS, 0=Android.",
-    "all_sensing_participants": {
-      "participants": 220,
-      "ios_only": 185,
-      "android_only": 21,
-      "mixed_ios_and_android": 14,
-      "ever_is_ios_0_android": 35,
-      "ever_is_ios_1_ios": 199
-    },
-    "participants_with_phq4_labels": {
-      "participants": 218,
-      "ios_only": 184,
-      "android_only": 20,
-      "mixed_ios_and_android": 14,
-      "ever_is_ios_0_android": 34,
-      "ever_is_ios_1_ios": 198
-    },
-    "first_observed_os": {
-      "all_sensing_participants": {
-        "participants": 220,
-        "iOS_first_observed": 188,
-        "Android_first_observed": 32
-      },
-      "participants_with_phq4_labels": {
-        "participants": 218,
-        "iOS_first_observed": 187,
-        "Android_first_observed": 31
-      },
-      "explanation": "The 188 iOS + 32 Android first-observed counts use all 220 sensing participants. Two have no PHQ-4 label, so the labeled cohort is 187 + 31 = 218. Mixed ever-platform counts overlap and must not be summed as unique participants."
-    },
-    "caveat": "The observed value changes within 14 participants, so a single participant-level OS domain requires a rule (exclude mixed, use a documented reference device, or another choice). No rule is selected here."
-  },
-  "domain_dictionary_audit": {
-    "files_scanned": [
-      "Demographics\\Data Dictionary.csv",
-      "EMA\\Data Dictionary (COVID EMA).csv",
-      "EMA\\Data Dictionary (general EMA).csv",
-      "Sensing\\Data Dictionary (Daily).csv",
-      "Sensing\\Data Dictionary (Hourly).csv"
-    ],
-    "explicit_cohort_term_wave_or_year_fields": [],
-    "result": "no explicit field found",
-    "readme_context": "Dataset README describes a four-year longitudinal study; this is study context, not a participant-level cohort/year variable in the data dictionary."
-  }
+  ]
 }

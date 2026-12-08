@@ -191,6 +191,36 @@ def run_audit(data_dir: Path = DATA, out_dir: Path = OUT) -> dict:
         "difference_observed_as_no_prior_28_day_sensing_rows": int(window_audit["no_prior_sensing_history"].sum()),
         "legacy_reason_status": "The 57-row difference exactly matches current PHQ-4 rows with zero sensing.csv days in [t-28,t-1]. The old runner is unavailable, so this is an arithmetic/data audit match, not verified old-code behavior. V3 preserves step-only dates by outer-joining steps.csv; these can supply prior history for some of those rows.",
     }
+    # Mutually exclusive accounting uses the frozen primary eligibility rule.
+    # Reason flags are reported separately because 'no sensing' can overlap
+    # cold-start and because step-only dates can provide feature history.
+    exclusive = pd.Series("other", index=window_audit.index)
+    exclusive[window_audit["feature_eligible"]] = "eligible"
+    exclusive[(exclusive == "other") & window_audit["cold_start"]] = "cold_start"
+    no_observed_gap = (exclusive == "other") & window_audit["prior_feature_days"].eq(0)
+    exclusive[no_observed_gap] = "no_observed_history"
+    window_audit["exclusive_bucket"] = exclusive
+    exclusive_table = {}
+    for bucket in ("eligible", "cold_start", "no_observed_history", "other"):
+        group = window_audit.loc[exclusive == bucket]
+        exclusive_table[bucket] = {
+            "rows": int(len(group)), "participants": int(group["uid"].nunique()),
+            "positive_ge3_rows": int(group["ge3"].sum()),
+            "positive_rate_ge3": float(group["ge3"].mean()) if len(group) else None,
+        }
+    reason_no_sensing = window_audit["prior_days"].eq(0)
+    row_reconciliation["exclusive_exclusion_table"] = exclusive_table
+    row_reconciliation["exclusive_total_rows"] = int(sum(x["rows"] for x in exclusive_table.values()))
+    row_reconciliation["overlapping_reason_no_sensing_prior_28_days"] = row_group(reason_no_sensing)
+    row_reconciliation["overlap_breakdown_no_sensing_by_exclusive_bucket"] = {
+        bucket: int(((exclusive == bucket) & reason_no_sensing).sum())
+        for bucket in exclusive_table
+    }
+    row_reconciliation["valid_day_definition"] = (
+        "For the 14-day cold-start gate, a valid day is a participant/date row in sensing.csv at or before t-29; "
+        "step-only dates from steps.csv are excluded from this broad continuity count. Step-only dates remain available "
+        "for the step feature and its feature-specific baseline support."
+    )
     output = {
         "audit_status": "complete; descriptive only; no model or test fold run",
         "python": sys.version.split()[0],
