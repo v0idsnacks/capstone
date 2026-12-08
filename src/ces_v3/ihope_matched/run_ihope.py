@@ -49,37 +49,42 @@ def numpy_rf_importances(
     rng = np.random.RandomState(seed)
     aggregate = np.zeros(X.shape[1], dtype=float)
 
-    def grow(ix: np.ndarray, importances: np.ndarray) -> None:
-        if ix.size < 2 or np.all(y[ix] == y[ix[0]]):
-            return
-        parent = float(np.sum((y[ix] - y[ix].mean()) ** 2))
-        best_gain, best = 0.0, None
-        for j in range(X.shape[1]):
-            vals = X[ix, j]
-            order = np.argsort(vals, kind="mergesort")
-            sv, sy = vals[order], y[ix][order]
-            cut = np.flatnonzero(sv[:-1] < sv[1:]) + 1
-            if not cut.size:
+    def grow(root_ix: np.ndarray, importances: np.ndarray) -> None:
+        # An explicit stack avoids recursion limits on deep CART trees. Child
+        # memberships come from sorted cut positions, so every split strictly
+        # reduces both children even when adjacent float midpoints round.
+        stack = [root_ix]
+        while stack:
+            ix = stack.pop()
+            if ix.size < 2 or np.all(y[ix] == y[ix[0]]):
                 continue
-            cs = np.cumsum(sy)
-            cs2 = np.cumsum(sy * sy)
-            n = len(ix)
-            left_s, right_s = cs[cut - 1], cs[-1] - cs[cut - 1]
-            left_q, right_q = cs2[cut - 1], cs2[-1] - cs2[cut - 1]
-            gains = parent - (left_q - left_s**2 / cut) - (
-                right_q - right_s**2 / (n - cut)
-            )
-            k = int(np.argmax(gains))
-            if gains[k] > best_gain:
-                best_gain = float(gains[k])
-                threshold = (sv[cut[k] - 1] + sv[cut[k]]) / 2
-                best = (j, threshold, ix[X[ix, j] <= threshold], ix[X[ix, j] > threshold])
-        if best is None:
-            return
-        j, _, left, right = best
-        importances[j] += best_gain
-        grow(left, importances)
-        grow(right, importances)
+            parent = float(np.sum((y[ix] - y[ix].mean()) ** 2))
+            best_gain, best = 0.0, None
+            for j in range(X.shape[1]):
+                vals = X[ix, j]
+                order = np.argsort(vals, kind="mergesort")
+                sv, sy = vals[order], y[ix][order]
+                cut = np.flatnonzero(sv[:-1] < sv[1:]) + 1
+                if not cut.size:
+                    continue
+                cs = np.cumsum(sy)
+                cs2 = np.cumsum(sy * sy)
+                n = len(ix)
+                left_s, right_s = cs[cut - 1], cs[-1] - cs[cut - 1]
+                left_q, right_q = cs2[cut - 1], cs2[-1] - cs2[cut - 1]
+                gains = parent - (left_q - left_s**2 / cut) - (
+                    right_q - right_s**2 / (n - cut)
+                )
+                k = int(np.argmax(gains))
+                if gains[k] > best_gain:
+                    best_gain = float(gains[k])
+                    best = (j, ix[order[:cut[k]]], ix[order[cut[k]:]])
+            if best is None:
+                continue
+            j, left, right = best
+            importances[j] += best_gain
+            stack.append(left)
+            stack.append(right)
 
     for _ in range(n_estimators):
         sample = rng.randint(0, len(y), size=len(y))
