@@ -58,6 +58,8 @@ For each student and interaction label, code fits `StandardScaler` on that stude
 
 The data-preparation notebook loads author-local `data_with_exclusion.csv`, drops rows with missing PHQ-4, and then retains row-wise daily sensing with the PHQ-4 category. The exclusion file and its filtering rule are not in the public repo. In this reproduction we join CES daily sensing and general EMA by exact `uid, day`, yielding 35,289 same-day rows; the source prep file itself is already joined and does not show the join code. The prediction notebook does no date alignment.
 
+The regenerated same-day table has 35,289 rows; the checked-in `df2.csv` has 35,116, a difference of 173 rows. Seven UIDs have different row counts (three appear only in the regenerated join; four shared UIDs differ by 1–3 rows). The exact mismatches are recorded in `feature_audit/row_alignment_mismatches.csv`. Of the shared differences, 9 rows are in the 121 participants meeting the 160-row filter.
+
 ## Stage 2: classifier in the named notebook
 
 PHQ-4 categories are 0 for raw scores 0–2 (normal), 1 for 3–5 (mild), 2 for 6–8 (moderate), and 3 for 9–12 (severe); rows with missing raw PHQ-4 are removed before categorization. The classifier input is exactly `phone_score`, `sleep_score`, `leisure_score`, `social_score`, `me_score`; target is `phq4_category`, one-hot encoded to four classes. The training target is PHQ-4 class, **not** an interaction score and not the Random Forest output.

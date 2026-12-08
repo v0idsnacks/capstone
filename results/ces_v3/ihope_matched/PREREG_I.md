@@ -1,31 +1,31 @@
-# Stage I preregistration (fixed before any Stage I run)
+# Stage I preregistration (amended before Version B run)
 
-**All result tables must be labeled:** “I-HOPE protocol reproduction; known leakage-prone; NOT unseen-participant generalization.” These results remain separate from unseen-participant CES v3 tables.
+**Label every Stage I table:** “regenerated pipeline; not verified identical to I-HOPE's precomputed scores; I-HOPE protocol reproduction; NOT unseen-participant generalization.” Keep these results separate from Stage R and unseen-participant CES v3 results.
 
-No Stage I model has been run. Stage I execution is gated on resolving the row/date mapping described in `feature_audit/AUDIT.md` so the Stage R and regenerated feature rows can use identical targets and folds. This preregistration does not authorize execution by itself.
+## Baseline and population
 
-## Confirmatory question and outcomes
+“I-HOPE original” for Stage I is the five-score pipeline regenerated from raw CES in commit `364f7c0`; it is not the read-only `df2.csv` Stage R run. Stage R will never be pooled with Stage I. All Stage I comparisons use the same 121 regenerated-pipeline participants, the same 26,876 target rows, and the same per-student `KFold(10, shuffle=True, random_state=42)` validation folds as regenerated Version A. Lock rows by `uid, day`; stop without running if the row keys or fold memberships do not match exactly.
 
-Compare the frozen Stage R I-HOPE reproduction with the following fixed improvements on the same Stage R participants and the same outer test observations wherever a one-to-one `uid/day` mapping is available. The primary outcomes are all-fold pooled accuracy and balanced accuracy. For every candidate and protocol, report the point estimate, participant-cluster-bootstrap 95% CI, and paired difference from the original I-HOPE protocol. The Stage R Version A result is the primary anchor; under Versions B and C, also report paired differences against the original I-HOPE model run under that same protocol. The notebook-style mean best-fold accuracy is secondary only.
+## Version B baseline (the only run authorized in the current step)
 
-Bootstrap: 10,000 participant-level resamples with replacement, seed 42. Resample participant IDs, carry all that participant's held-out rows together, pool the confusion counts per replicate, then calculate accuracy and balanced accuracy. Use percentile 2.5th and 97.5th bounds. For paired differences, use the same sampled IDs for both methods in each replicate.
+Use the regenerated Version A per-student MLP and fold assignments. Change only:
 
-## Fixed evaluation protocols
+1. For each fold, compute the population mean threshold for each mapped feature from the outer-training rows pooled across the fixed 121 students. For every row, initialize each interaction score by counting mapped feature values strictly above these training-only thresholds. Fit a 100-tree NumPy RF regressor per student and interaction label on that student's outer-training rows to predict the initialized score. Average feature importances across students to obtain fold-specific NWFI weights. Fit each fold's global MinMax scaler on the union of mapped features in outer-training rows only. Apply these fixed fold statistics to that fold's held-out rows; never use held-out features or labels to estimate thresholds, RF weights, or scaling extrema.
+2. Replace same-day sensing with calendar history `[t-28,t-1]`. Aggregate each ordinary raw feature as the arithmetic mean over observed daily rows in that window. Recompute every ratio from the sum of its numerator columns divided by the sum of its denominator columns over those same daily rows (zero if the summed denominator is zero). Aggregate `sleep_end - sleep_start` as the arithmetic mean of daily differences. If no sensing days are observed, set the feature values to zero. This is the aggregation already used for `prior_only_28d_features.csv`.
+3. Report the single out-of-fold prediction for every row across all ten folds; do not select or average best folds for primary metrics.
 
-- **Version A:** Stage R protocol: globally prepared thresholds/scaling/RF score weights before CV, same-day sensing, and shuffled within-person 10-fold KFold with seed 42. Stage R stored OOF predictions are the original-model anchor. Candidate models use the same outer fold assignments and choose checkpoints only from a 20% inner validation subset drawn from outer-training rows (seed 42); the outer test fold is never used for stopping.
-- **Version B:** thresholds, scaling, and RF weights are fitted from each outer-training fold only; sensing for target day `t` is restricted to `[t-28,t-1]`; shuffled within-person 10-fold KFold seed 42. Checkpoints use a 20% inner validation subset of outer training only (seed 42).
-- **Version C:** within each of the same Stage R participants, order target days chronologically; the first 70% of distinct target days are the training period, the final 30% are test, and the 28 calendar days before the test start are purged from training. All preprocessing and checkpoint selection use training days only; use a 20% latest-in-training validation block, with the same 28-day gap before it. No test-period labels are used for selection.
+Keep the regenerated Version A MLP architecture, optimizer, learning rate, batch size, 50 epochs, fold assignment, and notebook-style best-validation-epoch checkpoint behavior unchanged. Version B has no model or score tuning.
 
-The participant set is fixed to the 121 Stage R participants with at least 160 Stage R rows. A run may proceed only if row/date identity can be established and the same participant test observations can be represented in each comparison. If any required participant cannot be mapped, report the matched subset and stop for approval before changing the preregistered population or folds.
+## Outcomes and inference
 
-## Fixed improvement list (three; no post-result additions or tuning)
+Primary metrics are all-fold pooled accuracy and balanced accuracy. Report 95% participant-cluster-bootstrap CIs from 1,000 resamples with replacement, seed 42. Keep all rows for a sampled participant together; calculate each metric from the pooled confusion counts. For the paired difference A minus B, use the same sampled participant IDs in each replicate. Report majority accuracy, macro-F1, per-class recall, class counts, and the notebook-style best-fold mean as secondary metrics; the best-fold mean is secondary only.
 
-1. **35 raw features + causal personal deviations.** Replace the five hand scores with the 35 notebook features plus 35 deviation channels. Under A, use same-day value `x_t` and its deviation from the median of observed days `[t-28,t-1]`, divided by that window's MAD (floor scale at 1; require 7 observed prior days, otherwise deviation is 0). Under B/C, aggregate only the 28 daily rows `[t-28,t-1]`: arithmetic mean of each raw feature and arithmetic mean of each day’s deviation from the median/MAD of earlier observed days within that same 28-day window; require 7 earlier observations, otherwise deviation is 0. MLP: 3×64 ReLU, 4-way softmax, Adam lr 0.01, cross-entropy, batch 8, max 50 epochs; retain the epoch with greatest inner-validation accuracy, earliest epoch wins ties.
-2. **Compact four-class TAST on prior-only windows.** Input is 28×35 daily features from `[t-28,t-1]`, with the fixed value/observed/delta/no-prior channels used by the existing TAST implementation. Patch size 4, `d_model=48`, 2 Transformer encoder layers, 4 heads, feed-forward width 96, dropout 0.25, attention pooling, and a four-class softmax head. AdamW lr 0.001, weight decay 0.001, batch 128, max 30 epochs; stop after 6 epochs without improvement in inner-validation macro-F1 and restore the best epoch. Input scaling is fit on the outer-training fold. TAST remains prior-only under A as an explicit property of this candidate.
-3. **Equal-probability ensemble.** Arithmetic mean of the four-class probabilities from improvement 1, improvement 2, and the original I-HOPE model; choose the predicted class by maximum mean probability. No ensemble weights or thresholds are learned.
+Version A values are frozen from the regenerated raw-CES results at commit `364f7c0`. Do not recompute or pool them with Stage R. Compare only rows and fold memberships that match exactly.
 
-All random splits and initialization seeds are fixed to 42 (per-participant/per-fold deterministic derivations for model initialization). No hyperparameter search, feature selection, threshold tuning, or candidate-list changes after any result is inspected. Use all outer test folds for primary pooled estimates; do not select the best fold for primary reporting.
+## Fixed later improvement list (not run in this step)
 
-## Required audit and stopping rule
+The only preregistered improvements remain: (1) raw 35 features plus causal personal-deviation features; (2) compact four-class TAST on prior-only windows; (3) equal-probability averaging of improvements 1, 2, and the regenerated original model. These are not part of the current Version B run.
 
-If any Version B or C pooled accuracy exceeds 0.97, stop all runs and audit leakage before proceeding. Report accuracy, majority-class accuracy, balanced accuracy, macro-F1, per-class recall, and class counts for each model/protocol; the only confirmatory outcomes are pooled accuracy and balanced accuracy with the paired cluster-bootstrap intervals described above. Any protocol deviation or unresolved row mapping blocks Stage I execution and requires a new preregistration before results are examined.
+## Stop rules
+
+Stop and audit before reporting if Version B pooled accuracy is above 0.97, or if Version B accuracy is within 0.005 of Version A despite removal of same-day features. Also stop if exact row or fold identity fails. Do not run Version C or any improvement in the current step.
